@@ -42,13 +42,13 @@ Para incluir uma notícia, copie um item `<li>` da lista `noticias` em `index.ht
 
 ## Publicações
 
-A lista vem da base aberta [OpenAlex](https://openalex.org/). Para atualizar:
+A lista vem da base aberta [OpenAlex](https://openalex.org/) e da [Plataforma Lattes](https://lattes.cnpq.br/). Para atualizar:
 
 ```sh
 python3 scripts/atualizar_publicacoes.py
 ```
 
-O script grava `data/publicacoes.json`. No início dele ficam a lista de professores, o ano inicial e os DOIs excluídos (artigos fora dos temas do laboratório, duplicados ou retratados). Para incluir um professor, acrescente o identificador de autor dele na OpenAlex.
+O script grava `data/publicacoes.json`. No início dele ficam a lista de professores, o ano inicial e os DOIs excluídos (artigos fora dos temas do laboratório, duplicados ou retratados). Para incluir um professor, acrescente o identificador de autor dele na OpenAlex ou o número do currículo Lattes. Com o Lattes, a lista de artigos vem do próprio currículo e a OpenAlex só completa os dados de cada artigo pelo DOI, o que evita confundir homônimos.
 
 ## Fotos
 

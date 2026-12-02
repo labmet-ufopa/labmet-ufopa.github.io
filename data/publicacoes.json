@@ -1,8 +1,54 @@
 {
- "atualizado_em": "2026-09-29",
- "fonte": "OpenAlex",
+ "atualizado_em": "2026-12-02",
+ "fonte": "OpenAlex e Lattes",
  "ano_inicial": 2013,
  "publicacoes": [
+  {
+   "titulo": "First Vegetation Signatures from a Multi-Constellation, Multi-Frequency, and Polarimetric GNSS-Transmissometry and GNSS-Reflectometry Experiment over the Amazon Rainforest",
+   "ano": 2026,
+   "periodico": "Remote Sensing",
+   "doi": "10.3390/rs18213680",
+   "autores": [
+    {
+     "nome": "Amadeu Gonga",
+     "lab": false
+    },
+    {
+     "nome": "Adriano Camps",
+     "lab": false
+    },
+    {
+     "nome": "Dirk Schuettemeyer",
+     "lab": false
+    },
+    {
+     "nome": "Mark Grosvenor",
+     "lab": false
+    },
+    {
+     "nome": "Antonio M. D. Andrade",
+     "lab": true
+    },
+    {
+     "nome": "Julio Tóta",
+     "lab": true
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": false
+    },
+    {
+     "nome": "Martin Wooster",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Julio Tota",
+    "Antonio Marcos Andrade"
+   ],
+   "citacoes": 0,
+   "acesso_aberto": true
+  },
   {
    "titulo": "Global Performance of Remote Sensing‐Based and Reanalysis‐Driven Models to Estimate Open Water Evaporation",
    "ano": 2026,
@@ -156,7 +202,7 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 1,
+   "citacoes": 2,
    "acesso_aberto": true
   },
   {
@@ -205,7 +251,7 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 1,
+   "citacoes": 4,
    "acesso_aberto": true
   },
   {
@@ -238,7 +284,7 @@
    "professores": [
     "Helvecio Neto"
    ],
-   "citacoes": 1,
+   "citacoes": 2,
    "acesso_aberto": false
   },
   {
@@ -283,7 +329,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 6,
+   "citacoes": 8,
    "acesso_aberto": true
   },
   {
@@ -322,7 +368,7 @@
     },
     {
      "nome": "Rodrigo da Silva",
-     "lab": false
+     "lab": true
     },
     {
      "nome": "Antônio Marcos Delfino de Andrade",
@@ -330,7 +376,8 @@
     }
    ],
    "professores": [
-    "Antonio Marcos Andrade"
+    "Antonio Marcos Andrade",
+    "Rodrigo da Silva"
    ],
    "citacoes": 1,
    "acesso_aberto": true
@@ -387,6 +434,71 @@
     "Antonio Marcos Andrade"
    ],
    "citacoes": 0,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Asymmetric response of Amazon forest water and energy fluxes to wet and dry hydrological extremes reveals onset of a local drought‐induced tipping point",
+   "ano": 2023,
+   "periodico": "Global Change Biology",
+   "doi": "10.1111/gcb.16933",
+   "autores": [
+    {
+     "nome": "Natalia Restrepo‐Coupe",
+     "lab": false
+    },
+    {
+     "nome": "Bradley O’Donnell Christoffersen",
+     "lab": false
+    },
+    {
+     "nome": "Marcos Longo",
+     "lab": false
+    },
+    {
+     "nome": "Luciana F. Alves",
+     "lab": false
+    },
+    {
+     "nome": "Kleber Silva Campos",
+     "lab": false
+    },
+    {
+     "nome": "Alessandro C. da Araujo",
+     "lab": false
+    },
+    {
+     "nome": "Raimundo C. de Oliveira",
+     "lab": false
+    },
+    {
+     "nome": "Neill Prohaska",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Raphael Tapajos",
+     "lab": false
+    },
+    {
+     "nome": "Kenia T. Wiedemann",
+     "lab": false
+    },
+    {
+     "nome": "Steven C. Wofsy",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 30,
    "acesso_aberto": true
   },
   {
@@ -496,7 +608,7 @@
      "lab": false
     },
     {
-     "nome": "Helen Worden",
+     "nome": "Helen M Worden",
      "lab": false
     },
     {
@@ -504,7 +616,7 @@
      "lab": false
     },
     {
-     "nome": "Kevin Bowman",
+     "nome": "Kevin W. Bowman",
      "lab": false
     },
     {
@@ -516,11 +628,11 @@
      "lab": false
     },
     {
-     "nome": "John Worden",
+     "nome": "John R. Worden",
      "lab": false
     },
     {
-     "nome": "Alex Guenther",
+     "nome": "Alex B. Guenther",
      "lab": false
     },
     {
@@ -532,7 +644,7 @@
      "lab": false
     },
     {
-     "nome": "Jeong‐Hoo Park",
+     "nome": "Jeonghoo Park",
      "lab": false
     },
     {
@@ -540,7 +652,7 @@
      "lab": true
     },
     {
-     "nome": "Eliane Gomes Alves",
+     "nome": "Eliane Gomes Alvez",
      "lab": false
     },
     {
@@ -551,7 +663,52 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 26,
+   "citacoes": 32,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "UV index seasonal variability in an Amazonian city of Brazil based on satellite data",
+   "ano": 2023,
+   "periodico": "Ciência e Natura",
+   "doi": "10.5902/2179460x76670",
+   "autores": [
+    {
+     "nome": "Damaris Kirsch Pinheiro",
+     "lab": false
+    },
+    {
+     "nome": "Gabriela Cacilda Godinho dos Reis",
+     "lab": false
+    },
+    {
+     "nome": "Hassan Bencherif",
+     "lab": false
+    },
+    {
+     "nome": "Kevin Lamy",
+     "lab": false
+    },
+    {
+     "nome": "Lucas Vaz Peres",
+     "lab": false
+    },
+    {
+     "nome": "Marco Antonio Godinho dos Reis",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Thierry Portafaix",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 7,
    "acesso_aberto": true
   },
   {
@@ -578,7 +735,7 @@
     },
     {
      "nome": "Rodrigo da Silva",
-     "lab": false
+     "lab": true
     },
     {
      "nome": "Júlio Tóta da Silva",
@@ -587,7 +744,8 @@
    ],
    "professores": [
     "Julio Tota",
-    "Antonio Marcos Andrade"
+    "Antonio Marcos Andrade",
+    "Rodrigo da Silva"
    ],
    "citacoes": 0,
    "acesso_aberto": true
@@ -634,242 +792,12 @@
    "professores": [
     "Helvecio Neto"
    ],
-   "citacoes": 4,
-   "acesso_aberto": true
-  },
-  {
-   "titulo": "Solar Ultraviolet Radiation Temporal Variability Analysis from 2-Year of Continuous Observation in an Amazonian City of Brazil",
-   "ano": 2022,
-   "periodico": "Atmosphere",
-   "doi": "10.3390/atmos13071054",
-   "autores": [
-    {
-     "nome": "Gabriela Reis",
-     "lab": false
-    },
-    {
-     "nome": "Samuel Souza",
-     "lab": false
-    },
-    {
-     "nome": "Helvécio Neto",
-     "lab": true
-    },
-    {
-     "nome": "Rardiles Branches",
-     "lab": false
-    },
-    {
-     "nome": "Rodrigo Silva",
-     "lab": false
-    },
-    {
-     "nome": "Lucas Peres",
-     "lab": false
-    },
-    {
-     "nome": "Damaris Pinheiro",
-     "lab": false
-    },
-    {
-     "nome": "Kevin Lamy",
-     "lab": false
-    },
-    {
-     "nome": "Hassan Bencherif",
-     "lab": false
-    },
-    {
-     "nome": "Thierry Portafaix",
-     "lab": false
-    }
-   ],
-   "professores": [
-    "Helvecio Neto"
-   ],
-   "citacoes": 11,
-   "acesso_aberto": true
-  },
-  {
-   "titulo": "Sulfuric acid in the Amazon basin: measurements and evaluation of existing sulfuric acid proxies",
-   "ano": 2022,
-   "periodico": "Atmospheric chemistry and physics",
-   "doi": "10.5194/acp-22-10061-2022",
-   "autores": [
-    {
-     "nome": "Deanna C. Myers",
-     "lab": false
-    },
-    {
-     "nome": "Saewung Kim",
-     "lab": false
-    },
-    {
-     "nome": "Steven Sjostedt",
-     "lab": false
-    },
-    {
-     "nome": "Alex B. Guenther",
-     "lab": false
-    },
-    {
-     "nome": "Roger Seco",
-     "lab": false
-    },
-    {
-     "nome": "Oscar Vega Bustillos",
-     "lab": false
-    },
-    {
-     "nome": "Julio Tota",
-     "lab": true
-    },
-    {
-     "nome": "Rodrigo A. F. Souza",
-     "lab": false
-    },
-    {
-     "nome": "James N. Smith",
-     "lab": false
-    }
-   ],
-   "professores": [
-    "Julio Tota"
-   ],
-   "citacoes": 5,
-   "acesso_aberto": true
-  },
-  {
-   "titulo": "Comparing the Air Turbulence above Smooth and Rough Surfaces in the Amazon Region",
-   "ano": 2021,
-   "periodico": "Atmosphere",
-   "doi": "10.3390/atmos12081043",
-   "autores": [
-    {
-     "nome": "Raoni A. S. Santana",
-     "lab": false
-    },
-    {
-     "nome": "Cléo Q. Dias-Júnior",
-     "lab": false
-    },
-    {
-     "nome": "Roseilson S. do Vale",
-     "lab": false
-    },
-    {
-     "nome": "Júlio Tóta",
-     "lab": true
-    },
-    {
-     "nome": "Rodrigo da Silva",
-     "lab": false
-    },
-    {
-     "nome": "Raphael Tapajós",
-     "lab": false
-    },
-    {
-     "nome": "Antônio O. Manzi",
-     "lab": false
-    },
-    {
-     "nome": "Troy P. Beldini",
-     "lab": false
-    }
-   ],
-   "professores": [
-    "Julio Tota"
-   ],
-   "citacoes": 9,
-   "acesso_aberto": true
-  },
-  {
-   "titulo": "Data Acquisiton and Transmission System for Carbon Dioxide Analysis",
-   "ano": 2021,
-   "periodico": "Revista Brasileira de Meteorologia",
-   "doi": "10.1590/0102-77863610003",
-   "autores": [
-    {
-     "nome": "Renato Trevisan Signori",
-     "lab": false
-    },
-    {
-     "nome": "Samuel Alves de Souza",
-     "lab": false
-    },
-    {
-     "nome": "Rardiles Branches Ferreira",
-     "lab": false
-    },
-    {
-     "nome": "Júlio Tota da Silva",
-     "lab": true
-    },
-    {
-     "nome": "Antonio Marcos Delfino de Andrade",
-     "lab": true
-    },
-    {
-     "nome": "Gabriela Cacilda Godinho dos Reis",
-     "lab": false
-    }
-   ],
-   "professores": [
-    "Julio Tota",
-    "Antonio Marcos Andrade"
-   ],
-   "citacoes": 0,
-   "acesso_aberto": true
-  },
-  {
-   "titulo": "Downward longwave radiation estimates for clear and all-sky conditions in central Amazonia",
-   "ano": 2021,
-   "periodico": "Revista Brasileira de Climatologia",
-   "doi": "10.5380/rbclima.v28i0.65725",
-   "autores": [
-    {
-     "nome": "Antonio Marcos Delfino de Andrade",
-     "lab": true
-    },
-    {
-     "nome": "Vicente de Paulo Rodrigues Da Silva",
-     "lab": false
-    },
-    {
-     "nome": "José Ivaldo Barbosa de Brito",
-     "lab": false
-    },
-    {
-     "nome": "Célia Campos Braga",
-     "lab": false
-    },
-    {
-     "nome": "Bernardo Barbosa da Silva",
-     "lab": false
-    },
-    {
-     "nome": "Lincoln Eloi de Araújo",
-     "lab": false
-    },
-    {
-     "nome": "Romildo Morant de Holanda",
-     "lab": false
-    },
-    {
-     "nome": "Rayonil Gomes Carneiro",
-     "lab": false
-    }
-   ],
-   "professores": [
-    "Antonio Marcos Andrade"
-   ],
-   "citacoes": 2,
+   "citacoes": 7,
    "acesso_aberto": true
   },
   {
    "titulo": "Reconciling Observed and Predicted Tropical Rainforest OH Concentrations",
-   "ano": 2021,
+   "ano": 2022,
    "periodico": "Journal of Geophysical Research Atmospheres",
    "doi": "10.1029/2020jd032901",
    "autores": [
@@ -941,7 +869,271 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 28,
+   "citacoes": 27,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Remote Sensing Products Validated by Flux Tower Data in Amazon Rain Forest",
+   "ano": 2022,
+   "periodico": "Remote Sensing",
+   "doi": "10.3390/rs14051259",
+   "autores": [
+    {
+     "nome": "Victor Hugo da Motta Paca",
+     "lab": false
+    },
+    {
+     "nome": "Gonzalo E. Espinoza-Dávalos",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Avner Brasileiro dos Santos Gaspar",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 17,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Solar Ultraviolet Radiation Temporal Variability Analysis from 2-Year of Continuous Observation in an Amazonian City of Brazil",
+   "ano": 2022,
+   "periodico": "Atmosphere",
+   "doi": "10.3390/atmos13071054",
+   "autores": [
+    {
+     "nome": "Gabriela Reis",
+     "lab": false
+    },
+    {
+     "nome": "Samuel Souza",
+     "lab": false
+    },
+    {
+     "nome": "Helvécio Neto",
+     "lab": true
+    },
+    {
+     "nome": "Rardiles Branches",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo Silva",
+     "lab": false
+    },
+    {
+     "nome": "Lucas Peres",
+     "lab": false
+    },
+    {
+     "nome": "Damaris Pinheiro",
+     "lab": false
+    },
+    {
+     "nome": "Kevin Lamy",
+     "lab": false
+    },
+    {
+     "nome": "Hassan Bencherif",
+     "lab": false
+    },
+    {
+     "nome": "Thierry Portafaix",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Helvecio Neto"
+   ],
+   "citacoes": 17,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Sulfuric acid in the Amazon basin: measurements and evaluation of existing sulfuric acid proxies",
+   "ano": 2022,
+   "periodico": "Atmospheric chemistry and physics",
+   "doi": "10.5194/acp-22-10061-2022",
+   "autores": [
+    {
+     "nome": "Deanna C. Myers",
+     "lab": false
+    },
+    {
+     "nome": "Saewung Kim",
+     "lab": false
+    },
+    {
+     "nome": "Steven Sjostedt",
+     "lab": false
+    },
+    {
+     "nome": "Alex B. Guenther",
+     "lab": false
+    },
+    {
+     "nome": "Roger Seco",
+     "lab": false
+    },
+    {
+     "nome": "Oscar Vega Bustillos",
+     "lab": false
+    },
+    {
+     "nome": "Julio Tota",
+     "lab": true
+    },
+    {
+     "nome": "Rodrigo A. F. Souza",
+     "lab": false
+    },
+    {
+     "nome": "James N. Smith",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Julio Tota"
+   ],
+   "citacoes": 7,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Comparing the Air Turbulence above Smooth and Rough Surfaces in the Amazon Region",
+   "ano": 2021,
+   "periodico": "Atmosphere",
+   "doi": "10.3390/atmos12081043",
+   "autores": [
+    {
+     "nome": "Raoni A. S. Santana",
+     "lab": false
+    },
+    {
+     "nome": "Cléo Q. Dias-Júnior",
+     "lab": false
+    },
+    {
+     "nome": "Roseilson S. do Vale",
+     "lab": false
+    },
+    {
+     "nome": "Júlio Tóta",
+     "lab": true
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Antônio O. Manzi",
+     "lab": false
+    },
+    {
+     "nome": "Troy P. Beldini",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Julio Tota",
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 10,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Data Acquisiton and Transmission System for Carbon Dioxide Analysis",
+   "ano": 2021,
+   "periodico": "Revista Brasileira de Meteorologia",
+   "doi": "10.1590/0102-77863610003",
+   "autores": [
+    {
+     "nome": "Renato Trevisan Signori",
+     "lab": false
+    },
+    {
+     "nome": "Samuel Alves de Souza",
+     "lab": false
+    },
+    {
+     "nome": "Rardiles Branches Ferreira",
+     "lab": false
+    },
+    {
+     "nome": "Júlio Tota da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Antonio Marcos Delfino de Andrade",
+     "lab": true
+    },
+    {
+     "nome": "Gabriela Cacilda Godinho dos Reis",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Julio Tota",
+    "Antonio Marcos Andrade"
+   ],
+   "citacoes": 1,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Downward longwave radiation estimates for clear and all-sky conditions in central Amazonia",
+   "ano": 2021,
+   "periodico": "Revista Brasileira de Climatologia",
+   "doi": "10.5380/rbclima.v28i0.65725",
+   "autores": [
+    {
+     "nome": "Antonio Marcos Delfino de Andrade",
+     "lab": true
+    },
+    {
+     "nome": "Vicente de Paulo Rodrigues Da Silva",
+     "lab": false
+    },
+    {
+     "nome": "José Ivaldo Barbosa de Brito",
+     "lab": false
+    },
+    {
+     "nome": "Célia Campos Braga",
+     "lab": false
+    },
+    {
+     "nome": "Bernardo Barbosa da Silva",
+     "lab": false
+    },
+    {
+     "nome": "Lincoln Eloi de Araújo",
+     "lab": false
+    },
+    {
+     "nome": "Romildo Morant de Holanda",
+     "lab": false
+    },
+    {
+     "nome": "Rayonil Gomes Carneiro",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Antonio Marcos Andrade"
+   ],
+   "citacoes": 3,
    "acesso_aberto": true
   },
   {
@@ -1016,7 +1208,72 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 2,
+   "citacoes": 4,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Empirical evidence for resilience of tropical forest photosynthesis in a warmer world",
+   "ano": 2020,
+   "periodico": "Nature Plants",
+   "doi": "10.1038/s41477-020-00780-2",
+   "autores": [
+    {
+     "nome": "Marielle N. Smith",
+     "lab": false
+    },
+    {
+     "nome": "Tyeen C. Taylor",
+     "lab": false
+    },
+    {
+     "nome": "Joost van Haren",
+     "lab": false
+    },
+    {
+     "nome": "Rafael Rosolem",
+     "lab": false
+    },
+    {
+     "nome": "Natalia Restrepo-Coupe",
+     "lab": false
+    },
+    {
+     "nome": "John Adams",
+     "lab": false
+    },
+    {
+     "nome": "Jin Wu",
+     "lab": false
+    },
+    {
+     "nome": "Raimundo C. de Oliveira",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Alessandro C. de Araujo",
+     "lab": false
+    },
+    {
+     "nome": "Plinio B. de Camargo",
+     "lab": false
+    },
+    {
+     "nome": "Travis E. Huxman",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 148,
    "acesso_aberto": true
   },
   {
@@ -1039,7 +1296,7 @@
     },
     {
      "nome": "Rodrigo Da Silva",
-     "lab": false
+     "lab": true
     },
     {
      "nome": "Roseilson Souza do Vale",
@@ -1068,7 +1325,8 @@
    ],
    "professores": [
     "Julio Tota",
-    "Antonio Marcos Andrade"
+    "Antonio Marcos Andrade",
+    "Rodrigo da Silva"
    ],
    "citacoes": 0,
    "acesso_aberto": true
@@ -1127,7 +1385,88 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 61,
+   "citacoes": 71,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Reframing tropical savannization: linking changes in canopy structure to energy balance alterations that impact climate",
+   "ano": 2020,
+   "periodico": "Ecosphere",
+   "doi": "10.1002/ecs2.3231",
+   "autores": [
+    {
+     "nome": "Scott C. Stark",
+     "lab": false
+    },
+    {
+     "nome": "David D. Breshears",
+     "lab": false
+    },
+    {
+     "nome": "Susan Aragón",
+     "lab": false
+    },
+    {
+     "nome": "Juan Camilo Villegas",
+     "lab": false
+    },
+    {
+     "nome": "Darin J. Law",
+     "lab": false
+    },
+    {
+     "nome": "Marielle N. Smith",
+     "lab": false
+    },
+    {
+     "nome": "David M. Minor",
+     "lab": false
+    },
+    {
+     "nome": "Rafael Leandro de Assis",
+     "lab": false
+    },
+    {
+     "nome": "Danilo Roberti Alves de Almeida",
+     "lab": false
+    },
+    {
+     "nome": "Gabriel de Oliveira",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    },
+    {
+     "nome": "Abigail L. S. Swann",
+     "lab": false
+    },
+    {
+     "nome": "José Mauro S. Moura",
+     "lab": false
+    },
+    {
+     "nome": "José Luis Camargo",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Luiz E. O. C. Aragão",
+     "lab": false
+    },
+    {
+     "nome": "R. Cosme Oliveira",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 38,
    "acesso_aberto": true
   },
   {
@@ -1158,7 +1497,7 @@
     },
     {
      "nome": "Rodrigo Da Silva",
-     "lab": false
+     "lab": true
     },
     {
      "nome": "Roseilson Souza do Vale",
@@ -1187,7 +1526,8 @@
    ],
    "professores": [
     "Julio Tota",
-    "Antonio Marcos Andrade"
+    "Antonio Marcos Andrade",
+    "Rodrigo da Silva"
    ],
    "citacoes": 0,
    "acesso_aberto": true
@@ -1218,7 +1558,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 1,
+   "citacoes": 2,
    "acesso_aberto": true
   },
   {
@@ -1267,7 +1607,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 4,
+   "citacoes": 6,
    "acesso_aberto": true
   },
   {
@@ -1324,7 +1664,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 29,
+   "citacoes": 35,
    "acesso_aberto": true
   },
   {
@@ -1355,6 +1695,205 @@
     "Antonio Marcos Andrade"
    ],
    "citacoes": 0,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Produção e Fluxo de Metano na Floresta Nacional do Tapajós",
+   "ano": 2019,
+   "periodico": "REVISTA BRASILEIRA DE METEOROLOGIA",
+   "doi": "10.1590/0102-778634407",
+   "autores": [
+    {
+     "nome": "A. T. Furtado Neto",
+     "lab": false
+    },
+    {
+     "nome": "J. M. S. Moura",
+     "lab": false
+    },
+    {
+     "nome": "R. Silva",
+     "lab": true
+    },
+    {
+     "nome": "R. C. Oliveira Junior",
+     "lab": false
+    },
+    {
+     "nome": "L. Gatti",
+     "lab": false
+    },
+    {
+     "nome": "T. Rockmann",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 0,
+   "acesso_aberto": false
+  },
+  {
+   "titulo": "The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – Part 2: Model evaluation for tropical South America",
+   "ano": 2019,
+   "periodico": "Geoscientific model development",
+   "doi": "10.5194/gmd-12-4347-2019",
+   "autores": [
+    {
+     "nome": "Marcos Longo",
+     "lab": false
+    },
+    {
+     "nome": "Ryan G. Knox",
+     "lab": false
+    },
+    {
+     "nome": "Naomi M. Levine",
+     "lab": false
+    },
+    {
+     "nome": "Abigail L. S. Swann",
+     "lab": false
+    },
+    {
+     "nome": "David M. Medvigy",
+     "lab": false
+    },
+    {
+     "nome": "Michael C. Dietze",
+     "lab": false
+    },
+    {
+     "nome": "Yeonjoo Kim",
+     "lab": false
+    },
+    {
+     "nome": "Ke Zhang",
+     "lab": false
+    },
+    {
+     "nome": "Damien Bonal",
+     "lab": false
+    },
+    {
+     "nome": "Benoit Burban",
+     "lab": false
+    },
+    {
+     "nome": "Plínio B. Camargo",
+     "lab": false
+    },
+    {
+     "nome": "Matthew N. Hayek",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Rafael L. Bras",
+     "lab": false
+    },
+    {
+     "nome": "Steven C. Wofsy",
+     "lab": false
+    },
+    {
+     "nome": "Paul R. Moorcroft",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 51,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Age‐dependent leaf physiology and consequences for crown‐scale carbon uptake during the dry season in an Amazon evergreen forest",
+   "ano": 2018,
+   "periodico": "New Phytologist",
+   "doi": "10.1111/nph.15056",
+   "autores": [
+    {
+     "nome": "Loren P. Albert",
+     "lab": false
+    },
+    {
+     "nome": "Jin Wu",
+     "lab": false
+    },
+    {
+     "nome": "Neill Prohaska",
+     "lab": false
+    },
+    {
+     "nome": "Plinio Barbosa de Camargo",
+     "lab": false
+    },
+    {
+     "nome": "Travis E. Huxman",
+     "lab": false
+    },
+    {
+     "nome": "Edgard S. Tribuzy",
+     "lab": false
+    },
+    {
+     "nome": "Valeriy Y. Ivanov",
+     "lab": false
+    },
+    {
+     "nome": "Rafael S. Oliveira",
+     "lab": false
+    },
+    {
+     "nome": "Sabrina Garcia",
+     "lab": false
+    },
+    {
+     "nome": "Marielle N. Smith",
+     "lab": false
+    },
+    {
+     "nome": "Raimundo Cosme Oliveira Junior",
+     "lab": false
+    },
+    {
+     "nome": "Natalia Restrepo‐Coupe",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Scott C. Stark",
+     "lab": false
+    },
+    {
+     "nome": "Giordane A. Martins",
+     "lab": false
+    },
+    {
+     "nome": "Deliane V. Penha",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 143,
    "acesso_aberto": true
   },
   {
@@ -1399,7 +1938,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 42,
+   "citacoes": 49,
    "acesso_aberto": true
   },
   {
@@ -1448,14 +1987,14 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 2,
+   "citacoes": 1,
    "acesso_aberto": true
   },
   {
    "titulo": "Avaliação do ciclo anual da Camada Limite Planetária na região Amazônica (Study of the annual cycle of the planetary boundary layer in the Amazon region)",
    "ano": 2018,
    "periodico": "Revista Brasileira de Geografia Física",
-   "doi": "10.26848/rbgf.v11.1.p057-069",
+   "doi": "10.26848/rbgf.v10.6.p057-069",
    "autores": [
     {
      "nome": "Rayonil Gomes Carneiro",
@@ -1485,7 +2024,165 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 1,
+   "citacoes": 2,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Carbon exchange in an Amazon forest: from hours to years",
+   "ano": 2018,
+   "periodico": "Biogeosciences",
+   "doi": "10.5194/bg-15-4833-2018",
+   "autores": [
+    {
+     "nome": "Matthew N. Hayek",
+     "lab": false
+    },
+    {
+     "nome": "Marcos Longo",
+     "lab": false
+    },
+    {
+     "nome": "Jin Wu",
+     "lab": false
+    },
+    {
+     "nome": "Marielle N. Smith",
+     "lab": false
+    },
+    {
+     "nome": "Natalia Restrepo-Coupe",
+     "lab": false
+    },
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "David R. Fitzjarrald",
+     "lab": false
+    },
+    {
+     "nome": "Plinio B. Camargo",
+     "lab": false
+    },
+    {
+     "nome": "Lucy R. Hutyra",
+     "lab": false
+    },
+    {
+     "nome": "Luciana F. Alves",
+     "lab": false
+    },
+    {
+     "nome": "Bruce Daube",
+     "lab": false
+    },
+    {
+     "nome": "J. William Munger",
+     "lab": false
+    },
+    {
+     "nome": "Kenia T. Wiedemann",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    },
+    {
+     "nome": "Steven C. Wofsy",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 40,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Ecosystem heterogeneity and diversity mitigate Amazon forest resilience to frequent extreme droughts",
+   "ano": 2018,
+   "periodico": "New Phytologist",
+   "doi": "10.1111/nph.15185",
+   "autores": [
+    {
+     "nome": "Marcos Longo",
+     "lab": false
+    },
+    {
+     "nome": "Ryan G. Knox",
+     "lab": false
+    },
+    {
+     "nome": "Naomi M. Levine",
+     "lab": false
+    },
+    {
+     "nome": "Luciana F. Alves",
+     "lab": false
+    },
+    {
+     "nome": "Damien Bonal",
+     "lab": false
+    },
+    {
+     "nome": "Plinio B. Camargo",
+     "lab": false
+    },
+    {
+     "nome": "David R. Fitzjarrald",
+     "lab": false
+    },
+    {
+     "nome": "Matthew N. Hayek",
+     "lab": false
+    },
+    {
+     "nome": "Natalia Restrepo‐Coupe",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Scott C. Stark",
+     "lab": false
+    },
+    {
+     "nome": "Raphael P. Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Kenia T. Wiedemann",
+     "lab": false
+    },
+    {
+     "nome": "Ke Zhang",
+     "lab": false
+    },
+    {
+     "nome": "Steven C. Wofsy",
+     "lab": false
+    },
+    {
+     "nome": "Paul R. Moorcroft",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 123,
    "acesso_aberto": true
   },
   {
@@ -1595,7 +2292,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 43,
+   "citacoes": 47,
    "acesso_aberto": true
   },
   {
@@ -1810,7 +2507,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 100,
+   "citacoes": 101,
    "acesso_aberto": true
   },
   {
@@ -1851,7 +2548,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 4,
+   "citacoes": 5,
    "acesso_aberto": true
   },
   {
@@ -1872,7 +2569,40 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 3,
+   "citacoes": 21,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Evapotranspiration and control mechanisms in managed Amazonian forest in, Par, Brazil",
+   "ano": 2017,
+   "periodico": "African Journal of Agricultural Research",
+   "doi": "10.5897/ajar2017.12146",
+   "autores": [
+    {
+     "nome": "Ribeiro de Aguiar Diego",
+     "lab": false
+    },
+    {
+     "nome": "Cosme de Oliveira Junior Raimundo",
+     "lab": false
+    },
+    {
+     "nome": "Patrick Beldini Troy",
+     "lab": false
+    },
+    {
+     "nome": "da Silva Rodrigo",
+     "lab": true
+    },
+    {
+     "nome": "Tapajos Raphael",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 0,
    "acesso_aberto": true
   },
   {
@@ -1905,7 +2635,44 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 26,
+   "citacoes": 34,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Análise das características do vento sobre a Floresta Nacional do Tapajós, Pará, Brasil",
+   "ano": 2016,
+   "periodico": "Ciência e Natura",
+   "doi": "10.5902/2179460x20171",
+   "autores": [
+    {
+     "nome": "Raphael Pablo Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo Da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Wilderclay Barreto Machado",
+     "lab": false
+    },
+    {
+     "nome": "Raoni Silva de Santana",
+     "lab": false
+    },
+    {
+     "nome": "Roseilson Do Vale",
+     "lab": false
+    },
+    {
+     "nome": "Miércio Jorge Ferreira-Junior",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 1,
    "acesso_aberto": true
   },
   {
@@ -1956,13 +2723,55 @@
     },
     {
      "nome": "Rodrigo Da Silva",
+     "lab": true
+    }
+   ],
+   "professores": [
+    "Julio Tota",
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 2,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Chemical characterisation of total suspended particulate matter from a remote area in Amazonia",
+   "ano": 2016,
+   "periodico": "Atmospheric Research",
+   "doi": "10.1016/j.atmosres.2016.07.027",
+   "autores": [
+    {
+     "nome": "Cátia Gonçalves",
+     "lab": false
+    },
+    {
+     "nome": "Bernardino R. Figueiredo",
+     "lab": false
+    },
+    {
+     "nome": "Célia A. Alves",
+     "lab": false
+    },
+    {
+     "nome": "Arnaldo A. Cardoso",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Simone H. Kanzawa",
+     "lab": false
+    },
+    {
+     "nome": "Ana Margarida Vicente",
      "lab": false
     }
    ],
    "professores": [
-    "Julio Tota"
+    "Rodrigo da Silva"
    ],
-   "citacoes": 1,
+   "citacoes": 33,
    "acesso_aberto": true
   },
   {
@@ -2028,7 +2837,108 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 8,
+   "citacoes": 36,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Leaf development and demography explain photosynthetic seasonality in Amazon evergreen forests",
+   "ano": 2016,
+   "periodico": "Science",
+   "doi": "10.1126/science.aad5068",
+   "autores": [
+    {
+     "nome": "Jin Wu",
+     "lab": false
+    },
+    {
+     "nome": "Loren P. Albert",
+     "lab": false
+    },
+    {
+     "nome": "Aline P. Lopes",
+     "lab": false
+    },
+    {
+     "nome": "Natalia Restrepo-Coupe",
+     "lab": false
+    },
+    {
+     "nome": "Matthew Hayek",
+     "lab": false
+    },
+    {
+     "nome": "Kenia T. Wiedemann",
+     "lab": false
+    },
+    {
+     "nome": "Kaiyu Guan",
+     "lab": false
+    },
+    {
+     "nome": "Scott C. Stark",
+     "lab": false
+    },
+    {
+     "nome": "Bradley Christoffersen",
+     "lab": false
+    },
+    {
+     "nome": "Neill Prohaska",
+     "lab": false
+    },
+    {
+     "nome": "Julia V. Tavares",
+     "lab": false
+    },
+    {
+     "nome": "Suelen Marostica",
+     "lab": false
+    },
+    {
+     "nome": "Hideki Kobayashi",
+     "lab": false
+    },
+    {
+     "nome": "Mauricio L. Ferreira",
+     "lab": false
+    },
+    {
+     "nome": "Kleber Silva Campos",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Paulo M. Brando",
+     "lab": false
+    },
+    {
+     "nome": "Dennis G. Dye",
+     "lab": false
+    },
+    {
+     "nome": "Travis E. Huxman",
+     "lab": false
+    },
+    {
+     "nome": "Alfredo R. Huete",
+     "lab": false
+    },
+    {
+     "nome": "Bruce W. Nelson",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 530,
    "acesso_aberto": true
   },
   {
@@ -2121,7 +3031,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 85,
+   "citacoes": 92,
    "acesso_aberto": true
   },
   {
@@ -2170,7 +3080,84 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 2,
+   "citacoes": 3,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Partitioning controls on Amazon forest photosynthesis between environmental and biotic factors at hourly to interannual timescales",
+   "ano": 2016,
+   "periodico": "Global Change Biology",
+   "doi": "10.1111/gcb.13509",
+   "autores": [
+    {
+     "nome": "Jin Wu",
+     "lab": false
+    },
+    {
+     "nome": "Kaiyu Guan",
+     "lab": false
+    },
+    {
+     "nome": "Matthew Hayek",
+     "lab": false
+    },
+    {
+     "nome": "Natalia Restrepo‐Coupe",
+     "lab": false
+    },
+    {
+     "nome": "Kenia T. Wiedemann",
+     "lab": false
+    },
+    {
+     "nome": "Xiangtao Xu",
+     "lab": false
+    },
+    {
+     "nome": "Richard Wehr",
+     "lab": false
+    },
+    {
+     "nome": "Bradley O. Christoffersen",
+     "lab": false
+    },
+    {
+     "nome": "Guofang Miao",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Alessandro C. de Araujo",
+     "lab": false
+    },
+    {
+     "nome": "Raimundo C. Oliviera",
+     "lab": false
+    },
+    {
+     "nome": "Plinio B. Camargo",
+     "lab": false
+    },
+    {
+     "nome": "Russell K. Monson",
+     "lab": false
+    },
+    {
+     "nome": "Alfredo R. Huete",
+     "lab": false
+    },
+    {
+     "nome": "Scott R. Saleska",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 148,
    "acesso_aberto": true
   },
   {
@@ -2203,7 +3190,7 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 1,
+   "citacoes": 2,
    "acesso_aberto": true
   },
   {
@@ -2272,7 +3259,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 77,
+   "citacoes": 84,
    "acesso_aberto": true
   },
   {
@@ -2334,7 +3321,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 2,
+   "citacoes": 3,
    "acesso_aberto": true
   },
   {
@@ -2375,7 +3362,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 1,
+   "citacoes": 11,
    "acesso_aberto": true
   },
   {
@@ -2460,7 +3447,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 100,
+   "citacoes": 107,
    "acesso_aberto": true
   },
   {
@@ -2489,7 +3476,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 7,
+   "citacoes": 10,
    "acesso_aberto": true
   },
   {
@@ -2779,7 +3766,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 409,
+   "citacoes": 438,
    "acesso_aberto": true
   },
   {
@@ -2804,7 +3791,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 0,
+   "citacoes": 1,
    "acesso_aberto": true
   },
   {
@@ -2837,7 +3824,7 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 9,
+   "citacoes": 23,
    "acesso_aberto": true
   },
   {
@@ -2874,7 +3861,52 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 19,
+   "citacoes": 44,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Brisa do rio Tapajós e sua influência na atmosfera",
+   "ano": 2013,
+   "periodico": "Ciência e Natura",
+   "doi": "10.5902/2179460x11689",
+   "autores": [
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Wilderclay Machado",
+     "lab": false
+    },
+    {
+     "nome": "Diego Aguiar",
+     "lab": false
+    },
+    {
+     "nome": "Bruno Bota",
+     "lab": false
+    },
+    {
+     "nome": "Kenia Weidemann",
+     "lab": false
+    },
+    {
+     "nome": "Alírio Furtado Neto",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo Da Silva",
+     "lab": true
+    },
+    {
+     "nome": "David Fitzjarrald",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 0,
    "acesso_aberto": true
   },
   {
@@ -2949,7 +3981,7 @@
     "Julio Tota",
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 0,
+   "citacoes": 1,
    "acesso_aberto": true
   },
   {
@@ -2986,7 +4018,7 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 3,
+   "citacoes": 8,
    "acesso_aberto": true
   },
   {
@@ -3023,7 +4055,101 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 2,
+   "citacoes": 16,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Influência da umidade no efluxo de CO2 do solo para atmosfera em uma área de floresta primária, belterra, PA",
+   "ano": 2013,
+   "periodico": "Ciência e Natura",
+   "doi": "10.5902/2179460x11361",
+   "autores": [
+    {
+     "nome": "Alírio Tenório Furtado Neto",
+     "lab": false
+    },
+    {
+     "nome": "Miércio Jorge Alves Ferreira Júnior",
+     "lab": false
+    },
+    {
+     "nome": "Thaís Dill",
+     "lab": false
+    },
+    {
+     "nome": "Fabiola Valente",
+     "lab": false
+    },
+    {
+     "nome": "Raimundo Cosme",
+     "lab": false
+    },
+    {
+     "nome": "José Mauro Moura",
+     "lab": false
+    },
+    {
+     "nome": "Hudson Silva",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo Da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Michael Keller",
+     "lab": false
+    },
+    {
+     "nome": "Patrick Crill",
+     "lab": false
+    },
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 4,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Influência do corte de impacto reduzido nos fluxos de energia na floresta manejada no leste da Amazônia",
+   "ano": 2013,
+   "periodico": "Ciência e Natura",
+   "doi": "10.5902/2179460x11685",
+   "autores": [
+    {
+     "nome": "Wilderclay Machado",
+     "lab": false
+    },
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Diego Aguiar",
+     "lab": false
+    },
+    {
+     "nome": "Rardiles Branches",
+     "lab": false
+    },
+    {
+     "nome": "Cintya Martins",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo Da Silva",
+     "lab": true
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 1,
    "acesso_aberto": true
   },
   {
@@ -3053,6 +4179,43 @@
     "Julio Tota"
    ],
    "citacoes": 0,
+   "acesso_aberto": true
+  },
+  {
+   "titulo": "Mecanismos de controle para fluxo de vapor d’água na Flona Tapajós para o ano de 2002",
+   "ano": 2013,
+   "periodico": "Ciência e Natura",
+   "doi": "10.5902/2179460x11583",
+   "autores": [
+    {
+     "nome": "Diego Aguiar",
+     "lab": false
+    },
+    {
+     "nome": "Raimundo Oliveira Junior",
+     "lab": false
+    },
+    {
+     "nome": "Raphael Tapajós",
+     "lab": false
+    },
+    {
+     "nome": "Wilderclay Bareto",
+     "lab": false
+    },
+    {
+     "nome": "Rodrigo Da Silva",
+     "lab": true
+    },
+    {
+     "nome": "Troy Beldine",
+     "lab": false
+    }
+   ],
+   "professores": [
+    "Rodrigo da Silva"
+   ],
+   "citacoes": 3,
    "acesso_aberto": true
   },
   {
@@ -3106,7 +4269,7 @@
    "professores": [
     "Antonio Marcos Andrade"
    ],
-   "citacoes": 0,
+   "citacoes": 4,
    "acesso_aberto": true
   },
   {
@@ -3219,7 +4382,7 @@
    "professores": [
     "Julio Tota"
    ],
-   "citacoes": 376,
+   "citacoes": 413,
    "acesso_aberto": true
   }
  ]
