@@ -123,7 +123,7 @@ li { margin-bottom: 0.35rem; }
 .lateral h2:not(:first-child) { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
 .lateral p, .lateral ul { margin-bottom: 0.45rem; }
 .lateral ul { padding-left: 1.1rem; }
-.logo-destaque { display: block; width: 100%; max-width: 22rem; height: auto; margin-inline: auto; margin: -0.25rem 0 0.25rem; }
+.logo-destaque { display: block; width: 100%; max-width: 22rem; height: auto; margin: -0.25rem auto 0.25rem; }
 
 /* Figuras */
 figure { margin: 2rem 0; }
