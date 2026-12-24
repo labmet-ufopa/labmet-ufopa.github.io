@@ -1,5 +1,5 @@
 # Publica o site no GitHub Pages junto com os mapas da última previsão do WRF.
-# Roda a cada alteração na branch main e de hora em hora, para buscar rodada nova.
+# Roda a cada alteração na branch main e a cada 15 minutos, para buscar rodada nova.
 # Precisa dos segredos FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA (veja o README).
 name: Site e previsão
 
@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "25 * * * *"
+    - cron: "7,22,37,52 * * * *"   # o GitHub às vezes pula horários; quatro por hora compensam
   workflow_dispatch:
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
           path: .previsao
           key: previsao-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # Na execução de hora em hora, só publica se a previsão baixada não for a que está no ar
+      # Na execução agendada, só publica se a previsão baixada não for a que está no ar
       - name: Decide se publica
         id: decide
         env:

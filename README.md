@@ -43,7 +43,7 @@ Para incluir uma notícia, copie um item `<li>` da lista `noticias` em `index.ht
 
 ## Previsão do WRF
 
-Os mapas não ficam no repositório. De hora em hora, o workflow `.github/workflows/site.yml` consulta o FTP do laboratório e, se houver rodada nova, baixa o pacote com `scripts/baixa_previsao.py` e publica o site com ele em `previsao-dados/`. Se o FTP estiver fora do ar, continua no site a previsão anterior.
+Os mapas não ficam no repositório. A cada 15 minutos, o workflow `.github/workflows/site.yml` consulta o FTP do laboratório e, se houver rodada nova, baixa o pacote com `scripts/baixa_previsao.py` e publica o site com ele em `previsao-dados/`. Se o FTP estiver fora do ar, continua no site a previsão anterior.
 
 O acesso ao FTP fica nos segredos do repositório (Settings > Secrets and variables > Actions), nunca nos arquivos:
 
