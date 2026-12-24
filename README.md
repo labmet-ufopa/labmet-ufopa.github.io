@@ -2,7 +2,7 @@
 
 Site do Laboratório de Instrumentação Meteorológica Multidisciplinar (LabMet) da Universidade Federal do Oeste do Pará, em Santarém (PA).
 
-Publicado em <https://labmet-ufopa.github.io/> pelo GitHub Pages, a partir da branch `main`.
+Publicado em <https://labmet-ufopa.github.io/> pelo GitHub Pages. A cada alteração na branch `main`, o workflow `.github/workflows/site.yml` monta e publica o site.
 
 ## Páginas
 
@@ -11,6 +11,7 @@ Publicado em <https://labmet-ufopa.github.io/> pelo GitHub Pages, a partir da br
 | `index.html` | Apresentação, projetos em andamento e notícias |
 | `carbonara.html` | Projeto CarbonARA-Brazil |
 | `radiossondas.html` | Projeto de rastreamento de radiossondas |
+| `previsao.html` | Mapas da previsão do WRF, atualizados todo dia |
 | `produtos.html` | Ferramentas desenvolvidas no laboratório |
 | `publicacoes.html` | Artigos dos professores, lidos de `data/publicacoes.json` |
 | `equipe.html` | Professores do laboratório, colaboradores e estudantes |
@@ -39,6 +40,24 @@ python3 -m http.server 8000
 Depois abra <http://localhost:8000>.
 
 Para incluir uma notícia, copie um item `<li>` da lista `noticias` em `index.html` e troque a data, o link e o título.
+
+## Previsão do WRF
+
+Os mapas não ficam no repositório. De hora em hora, o workflow `.github/workflows/site.yml` consulta o FTP do laboratório e, se houver rodada nova, baixa o pacote com `scripts/baixa_previsao.py` e publica o site com ele em `previsao-dados/`. Se o FTP estiver fora do ar, continua no site a previsão anterior.
+
+O acesso ao FTP fica nos segredos do repositório (Settings > Secrets and variables > Actions), nunca nos arquivos:
+
+| Segredo | Conteúdo |
+| --- | --- |
+| `FTP_SERVIDOR` | Endereço do servidor FTP |
+| `FTP_USUARIO` | Conta só de leitura |
+| `FTP_SENHA` | Senha da conta |
+
+Em Settings > Pages, a opção Source precisa estar em "GitHub Actions". O script só envia a senha se o certificado do servidor for o esperado; se ele for trocado, atualize `CERTIFICADO` em `scripts/baixa_previsao.py`.
+
+O GitHub desativa workflows agendados após 60 dias sem alterações no repositório. Se a previsão parar de atualizar, reative em Actions > Site e previsão > Enable workflow.
+
+Para ver a página localmente com mapas, extraia um pacote `previsao.tar` em `previsao-dados/`.
 
 ## Publicações
 

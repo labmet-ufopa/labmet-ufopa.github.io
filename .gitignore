@@ -1,0 +1,4 @@
+.DS_Store
+# mapas da previsão: baixados do FTP na publicação (.github/workflows/site.yml)
+/previsao-dados/
+/.previsao*

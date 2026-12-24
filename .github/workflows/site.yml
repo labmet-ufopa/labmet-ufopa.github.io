@@ -1,0 +1,74 @@
+# Publica o site no GitHub Pages junto com os mapas da última previsão do WRF.
+# Roda a cada alteração na branch main e de hora em hora, para buscar rodada nova.
+# Precisa dos segredos FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA (veja o README).
+name: Site e previsão
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Recupera a última previsão baixada
+        uses: actions/cache/restore@v6
+        with:
+          path: .previsao
+          key: previsao-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: previsao-
+
+      # Se o FTP estiver fora do ar, o site é publicado com a previsão anterior
+      - name: Busca a previsão no FTP
+        id: ftp
+        continue-on-error: true
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
+          FTP_SENHA: ${{ secrets.FTP_SENHA }}
+        run: python3 scripts/baixa_previsao.py .previsao
+
+      - name: Monta o site
+        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github
+          if [ -f .previsao/rodada.json ]; then cp -r .previsao _site/previsao-dados; fi
+
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+
+      - name: Guarda a previsão para a próxima execução
+        if: steps.ftp.outputs.mudou == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .previsao
+          key: previsao-${{ github.run_id }}-${{ github.run_attempt }}

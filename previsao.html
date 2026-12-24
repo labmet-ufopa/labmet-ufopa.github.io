@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Previsão | LabMet UFOPA</title>
+  <meta name="description" content="Mapas de hora em hora da previsão do WRF para o oeste do Pará: chuva, nuvens, temperatura, vento e pressão para até três dias.">
+  <meta property="og:title" content="Previsão | LabMet UFOPA">
+  <meta property="og:description" content="Mapas de hora em hora da previsão do WRF para o oeste do Pará: chuva, nuvens, temperatura, vento e pressão para até três dias.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://labmet-ufopa.github.io/previsao.html">
+  <meta property="og:image" content="https://labmet-ufopa.github.io/assets/img/fotos/twin-otter-hangar.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="alternate" hreflang="pt-BR" href="https://labmet-ufopa.github.io/previsao.html">
+  <link rel="alternate" hreflang="en" href="https://labmet-ufopa.github.io/en/previsao.html">
+  <link rel="alternate" hreflang="x-default" href="https://labmet-ufopa.github.io/previsao.html">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223a">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="barra-ufopa">
+    <div class="container">
+      <a class="ufopa-marca" href="https://www.ufopa.edu.br/"><img src="assets/img/ufopa-brasao.png" alt="Brasão da Ufopa" width="30" height="30"><span>Universidade Federal do Oeste do Pará</span></a>
+      <div class="barra-direita">
+        <a class="ufopa-instituto" href="https://ieg.ufopa.edu.br/">Instituto de Engenharia e Geociências</a>
+        <nav class="idiomas" aria-label="Idioma">
+          <a href="previsao.html" hreflang="pt-BR" lang="pt-BR" aria-current="true" title="Português (Brasil)"><img src="assets/img/bandeira-br.svg" alt="" width="24" height="16"><span>PT</span></a>
+          <a href="en/previsao.html" hreflang="en" lang="en" title="English"><img src="assets/img/bandeira-uk.svg" alt="" width="24" height="16"><span>EN</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <img class="marca-logo" src="assets/img/logo-cabecalho.webp" alt="LabMet" width="262" height="160">
+        <span class="marca-desc">Instrumentação Meteorológica · Ufopa</span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" hidden><span class="menu-icone" aria-hidden="true"></span>Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="carbonara.html">CarbonARA</a></li>
+          <li><a href="radiossondas.html">Radiossondas</a></li>
+          <li><a href="previsao.html" aria-current="page">Previsão</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="publicacoes.html">Publicações</a></li>
+          <li><a href="equipe.html">Equipe</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero hero-interno hero-ferramenta">
+      <div class="container">
+        <p class="migalha"><a href="index.html">Início</a> / Previsão</p>
+        <h1>Previsão do tempo para o oeste do Pará</h1>
+        <p class="hero-texto">Mapas de hora em hora do modelo WRF, calculados pelo laboratório para até três dias.</p>
+        <p class="prev-rodada" id="prev-rodada"></p>
+      </div>
+    </section>
+
+    <section class="secao secao-previsao">
+      <div class="container previsao sem-dados" id="previsao" data-base="previsao-dados/">
+        <div>
+          <p class="prev-antiga" role="status" hidden></p>
+          <div class="prev-cabeca">
+            <h2 class="prev-nome">Mapas da previsão</h2>
+            <p><span class="prev-quando"></span> <span class="prev-utc"></span></p>
+          </div>
+          <div class="prev-mapa carregando">
+            <img alt="" width="1000" height="960" hidden>
+            <p class="prev-aviso" role="alert" hidden></p>
+            <noscript><p class="prev-aviso">Ative o JavaScript para ver os mapas.</p></noscript>
+          </div>
+          <div class="prev-tempo">
+            <button class="prev-tocar" type="button"><i aria-hidden="true"></i><span>Animar</span></button>
+            <button class="prev-passo prev-antes" type="button" aria-label="Horário anterior"></button>
+            <input type="range" id="prev-hora" min="0" max="72" value="0" aria-label="Horário da previsão">
+            <button class="prev-passo prev-depois" type="button" aria-label="Próximo horário"></button>
+          </div>
+          <div class="prev-baixo">
+            <div class="prev-dias" role="group" aria-label="Dia"></div>
+            <a class="prev-original" href="#previsao" target="_blank" rel="noopener">Abrir mapa ampliado</a>
+          </div>
+          <p class="prev-nota" data-nota="chuva_acum" hidden>Soma da chuva desde o início da rodada até o horário mostrado.</p>
+          <p class="prev-nota" data-nota="chuva_int" hidden>Chuva desde a saída anterior do modelo: a última hora no Leste da Amazônia, os últimos 30 minutos no Oeste do Pará e os últimos 15 minutos em Santarém.</p>
+        </div>
+        <div class="prev-escolhas">
+          <fieldset>
+            <legend>Área</legend>
+            <label><input type="radio" name="area" value="d01" data-nome="Leste da Amazônia">Leste da Amazônia<small>9 km</small></label>
+            <label><input type="radio" name="area" value="d02" data-nome="Oeste do Pará">Oeste do Pará<small>3 km</small></label>
+            <label><input type="radio" name="area" value="d03" data-nome="Santarém">Santarém<small>1 km</small></label>
+          </fieldset>
+          <fieldset>
+            <legend>Chuva e nuvens</legend>
+            <label><input type="radio" name="variavel" value="chuva_acum" data-nome="Chuva acumulada">Chuva acumulada</label>
+            <label><input type="radio" name="variavel" value="chuva_int" data-nome="Chuva no intervalo">Chuva no intervalo</label>
+            <label><input type="radio" name="variavel" value="dbz" data-nome="Refletividade de radar">Refletividade de radar</label>
+            <label><input type="radio" name="variavel" value="nuvens" data-nome="Cobertura de nuvens">Cobertura de nuvens</label>
+            <label><input type="radio" name="variavel" value="pw" data-nome="Água precipitável">Água precipitável</label>
+            <label><input type="radio" name="variavel" value="cape" data-nome="Energia para tempestades (CAPE)">Energia para tempestades (CAPE)</label>
+          </fieldset>
+          <fieldset>
+            <legend>Temperatura e umidade</legend>
+            <label><input type="radio" name="variavel" value="t2" data-nome="Temperatura a 2 m">Temperatura a 2 m</label>
+            <label><input type="radio" name="variavel" value="rh2" data-nome="Umidade relativa a 2 m">Umidade relativa a 2 m</label>
+            <label><input type="radio" name="variavel" value="t_p_850" data-nome="Temperatura em 850 hPa">Temperatura em 850 hPa</label>
+          </fieldset>
+          <fieldset>
+            <legend>Vento e pressão</legend>
+            <label><input type="radio" name="variavel" value="vento10" data-nome="Vento a 10 m">Vento a 10 m</label>
+            <label><input type="radio" name="variavel" value="vento_p_850" data-nome="Vento em 850 hPa">Vento em 850 hPa</label>
+            <label><input type="radio" name="variavel" value="vento_p_250" data-nome="Vento em 250 hPa">Vento em 250 hPa</label>
+            <label><input type="radio" name="variavel" value="slp" data-nome="Pressão ao nível do mar">Pressão ao nível do mar</label>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-suave">
+      <div class="container texto-previsao">
+        <h2>Áreas e alcance</h2>
+        <div class="rolagem" tabindex="0" role="region" aria-label="Áreas da previsão">
+          <table class="tabela-curta">
+            <thead><tr><th scope="col">Área</th><th scope="col">Grade</th><th scope="col">Alcance</th></tr></thead>
+            <tbody>
+              <tr><td>Leste da Amazônia</td><td>9 km</td><td>72 horas</td></tr>
+              <tr><td>Oeste do Pará</td><td>3 km</td><td>72 horas</td></tr>
+              <tr><td>Santarém</td><td>1 km</td><td>24 horas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="texto">
+          <p>O modelo parte da previsão global GFS, da NOAA, e a detalha sobre a região. A rodada diária começa às 21h de Santarém (00 UTC) e os mapas chegam a esta página na manhã seguinte.</p>
+          <p>É um produto de pesquisa, sem revisão de um meteorologista. O modelo pode errar o lugar e a hora de uma pancada de chuva. Para avisos de tempo severo, consulte o <a href="https://avisos.inmet.gov.br/">Inmet</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <div class="marca-rodape"><img src="assets/img/logo-labmet.webp" alt="LabMet" width="879" height="600" loading="lazy"></div>
+        <p>Laboratório de Instrumentação Meteorológica Multidisciplinar</p>
+        <p>Instituto de Engenharia e Geociências, Ufopa</p>
+      </div>
+      <div>
+        <p><strong>Endereço</strong></p>
+        <p>Núcleo Tecnológico de Laboratórios (NTL), sala 205</p>
+        <p>Unidade Tapajós, Santarém, Pará</p>
+      </div>
+      <div>
+        <p><strong>Links</strong></p>
+        <p><a href="https://github.com/labmet-ufopa">GitHub do laboratório</a></p>
+        <p><a href="https://ieg.ufopa.edu.br/ieg/graduacao/bacharelado-em-ciencias-atmosfericas/">Bacharelado em Ciências Atmosféricas</a></p>
+        <p><a href="https://climate.esa.int/en/supporting-the-paris-agreement/CarbonARA/">CarbonARA na ESA</a></p>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="container"><img src="assets/img/ufopa-brasao.png" alt="" width="32" height="32"><span>Universidade Federal do Oeste do Pará. As fotos têm o crédito indicado em cada página.</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/previsao.js?v=20261223a" defer></script>
+  <script src="assets/js/menu.js?v=20260929c"></script>
+</body>
+</html>
