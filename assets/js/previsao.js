@@ -25,7 +25,7 @@
   const formata = (d, o) => new Intl.DateTimeFormat(local, { timeZone: fuso, ...o }).format(d);
   const instante = (h) => new Date(Date.parse(dados.inicio) + h * 3600e3);
   const dominio = () => dados.dominios.find((d) => d.id === area);
-  const url = (h) => `${base}${area}/${variavel}/${String(h).padStart(3, '0')}.webp?r=${dados.rodada}`;
+  const url = (h) => `${base}${area}/${variavel}/${String(h).padStart(3, '0')}.webp?v=${dados.versao || dados.rodada}`;
   const rotulo = (nome, valor) => raiz.querySelector(`input[name="${nome}"][value="${valor}"]`).dataset.nome;
   const quando = (h) => formata(instante(h), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
