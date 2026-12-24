@@ -20,12 +20,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publica:
+  monta:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      publicar: ${{ steps.decide.outputs.publicar }}
     steps:
       - uses: actions/checkout@v7
 
@@ -46,8 +45,29 @@ jobs:
           FTP_SENHA: ${{ secrets.FTP_SENHA }}
         run: python3 scripts/baixa_previsao.py .previsao
 
+      - name: Guarda a previsão para a próxima execução
+        if: steps.ftp.outputs.mudou == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .previsao
+          key: previsao-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Na execução de hora em hora, só publica se a previsão baixada não for a que está no ar
+      - name: Decide se publica
+        id: decide
+        env:
+          NO_AR: https://${{ github.repository_owner }}.github.io/previsao-dados/origem.json
+        run: |
+          publicar=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            if [ ! -f .previsao/origem.json ]; then publicar=false
+            elif curl -fsS --retry 3 "$NO_AR" | cmp -s - .previsao/origem.json; then publicar=false
+            fi
+          fi
+          echo "publicar=$publicar" | tee -a "$GITHUB_OUTPUT"
+
       - name: Monta o site
-        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+        if: steps.decide.outputs.publicar == 'true'
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
@@ -55,20 +75,21 @@ jobs:
           if [ -f .previsao/rodada.json ]; then cp -r .previsao _site/previsao-dados; fi
 
       - uses: actions/configure-pages@v6
-        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+        if: steps.decide.outputs.publicar == 'true'
 
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
+        if: steps.decide.outputs.publicar == 'true'
         with:
           path: _site
 
+  publica:
+    needs: monta
+    if: needs.monta.outputs.publicar == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v5
         id: deploy
-        if: github.event_name != 'schedule' || steps.ftp.outputs.mudou == 'true'
-
-      - name: Guarda a previsão para a próxima execução
-        if: steps.ftp.outputs.mudou == 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: .previsao
-          key: previsao-${{ github.run_id }}-${{ github.run_attempt }}
