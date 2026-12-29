@@ -98,11 +98,11 @@
           </div>
           <p class="prev-nota" data-nota="chuva_acum" hidden>Soma da chuva desde o início da rodada até o horário mostrado.</p>
           <p class="prev-nota" data-nota="chuva_int" hidden>Chuva desde a saída anterior do modelo: a última hora no Leste da Amazônia, os últimos 30 minutos no Oeste do Pará e os últimos 15 minutos em Santarém.</p>
-          <p class="prev-nota" data-nota="pm25" hidden>Partículas com até 2,5 micrômetros, no nível mais baixo do modelo, em microgramas por metro cúbico. São as que entram mais fundo nos pulmões. Valores abaixo dos reais: veja a nota sobre a química no fim da página.</p>
+          <p class="prev-nota" data-nota="pm25" hidden>Partículas com até 2,5 micrômetros, no nível mais baixo do modelo, em microgramas por metro cúbico. São as que entram mais fundo nos pulmões. Veja os limites da química no fim da página.</p>
           <p class="prev-nota" data-nota="pm10" hidden>Partículas com até 10 micrômetros. Nesta região fica quase igual ao PM2,5, porque a poeira e o sal marinho, que formam as partículas maiores, são poucos.</p>
           <p class="prev-nota" data-nota="aod" hidden>Quanto as partículas de toda a coluna de ar atenuam a luz do Sol (550 nm). É a mesma grandeza medida por satélites e fotômetros, sem unidade.</p>
-          <p class="prev-nota" data-nota="bc" hidden>Fuligem, vinda da queima de combustíveis, no nível mais baixo do modelo, em microgramas por quilograma de ar.</p>
-          <p class="prev-nota" data-nota="oc" hidden>Matéria orgânica das partículas, no nível mais baixo do modelo, em microgramas por quilograma de ar.</p>
+          <p class="prev-nota" data-nota="bc" hidden>Fuligem, vinda das queimadas e da queima de combustíveis, no nível mais baixo do modelo, em microgramas por quilograma de ar.</p>
+          <p class="prev-nota" data-nota="oc" hidden>Carbono orgânico das partículas, a maior parte da fumaça das queimadas, no nível mais baixo do modelo, em microgramas por quilograma de ar.</p>
           <p class="prev-nota" data-nota="so2" hidden>Gás emitido sobretudo pela queima de combustíveis, no nível mais baixo do modelo, em partes por bilhão.</p>
         </div>
         <div class="prev-escolhas">
@@ -165,8 +165,8 @@
         <div class="texto">
           <p>O modelo parte da previsão global GFS, da NOAA, e a detalha sobre a região. A rodada diária é a das 00 UTC, que corresponde às 21h da véspera em Santarém; os mapas chegam a esta página por volta das 4h30. Por isso a rodada de um dia aparece com o horário local da noite anterior.</p>
           <p>É um produto de pesquisa, sem revisão de um meteorologista. O modelo pode errar o lugar e a hora de uma pancada de chuva. Para avisos de tempo severo, consulte o <a href="https://avisos.inmet.gov.br/">Inmet</a>.</p>
-          <p>Os mapas da seção Química vêm do WRF-Chem, com o esquema de aerossóis GOCART. Ele calcula o tempo e, ao mesmo tempo, o transporte das partículas e gases, com as emissões de cidades, indústrias e transportes do inventário CAMS, do serviço europeu Copernicus. Roda logo depois da previsão do tempo e chega a esta página por volta das 5h. A escala de cores acompanha os valores de cada rodada.</p>
-          <p>A química ainda está em teste. A rodada não inclui a fumaça das queimadas e começa a cada dia sem partículas no ar, por isso as concentrações ficam abaixo das reais, sobretudo na época de queimadas. Use esses mapas para ver para onde as partículas vão, não como medida da qualidade do ar.</p>
+          <p>Os mapas da seção Química vêm do WRF-Chem, com o esquema de aerossóis GOCART. Ele calcula o tempo e, ao mesmo tempo, o transporte das partículas e gases. As emissões de cidades, indústrias e transportes vêm do inventário CAMS, do serviço europeu Copernicus, e a fumaça das queimadas vem do QFED, da NASA, calculado a partir do fogo visto por satélite. Roda logo depois da previsão do tempo e chega a esta página por volta das 5h. A escala de cores acompanha os valores de cada rodada.</p>
+          <p>A química ainda está em teste. Cada rodada começa com as partículas previstas pela rodada da véspera. As queimadas entram como estavam no último dia medido pelo satélite, sem prever focos novos ou focos que apagam, e a fumaça que vem de fora da área do modelo não entra. Use esses mapas para ver para onde a fumaça e as partículas vão, não como medida oficial da qualidade do ar.</p>
         </div>
       </div>
     </section>
