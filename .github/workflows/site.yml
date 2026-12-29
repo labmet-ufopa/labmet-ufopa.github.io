@@ -1,5 +1,6 @@
-# Publica o site no GitHub Pages junto com os mapas da última previsão do WRF.
-# Roda a cada alteração na branch main e a cada 15 minutos, para buscar rodada nova.
+# Publica o site no GitHub Pages junto com os mapas da última previsão do WRF (tempo) e do
+# WRF-Chem (qualidade do ar). Roda a cada alteração na branch main, quando o computador do
+# laboratório avisa que há pacote novo no FTP (workflow_dispatch) e de tempos em tempos como reserva.
 # Precisa dos segredos FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA (veja o README).
 name: Site e previsão
 
@@ -43,7 +44,7 @@ jobs:
           FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
           FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
           FTP_SENHA: ${{ secrets.FTP_SENHA }}
-        run: python3 scripts/baixa_previsao.py .previsao
+        run: python3 scripts/baixa_previsao.py .previsao previsao
 
       - name: Guarda a previsão para a próxima execução
         if: steps.ftp.outputs.mudou == 'true'
@@ -52,17 +53,44 @@ jobs:
           path: .previsao
           key: previsao-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # Na execução agendada, só publica se a previsão baixada não for a que está no ar
+      - name: Recupera a última previsão de qualidade do ar baixada
+        uses: actions/cache/restore@v6
+        with:
+          path: .quimica
+          key: quimica-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: quimica-
+
+      - name: Busca a previsão de qualidade do ar no FTP
+        id: ftpq
+        continue-on-error: true
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          FTP_USUARIO: ${{ secrets.FTP_USUARIO }}
+          FTP_SENHA: ${{ secrets.FTP_SENHA }}
+        run: python3 scripts/baixa_previsao.py .quimica quimica
+
+      - name: Guarda a previsão de qualidade do ar para a próxima execução
+        if: steps.ftpq.outputs.mudou == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .quimica
+          key: quimica-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Na execução agendada, só publica se algum pacote baixado não for o que está no ar
       - name: Decide se publica
         id: decide
         env:
-          NO_AR: https://${{ github.repository_owner }}.github.io/previsao-dados/origem.json
+          SITE: https://${{ github.repository_owner }}.github.io
         run: |
           publicar=true
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            if [ ! -f .previsao/origem.json ]; then publicar=false
-            elif curl -fsS --retry 3 "$NO_AR" | cmp -s - .previsao/origem.json; then publicar=false
-            fi
+            publicar=false
+            for p in previsao:previsao-dados quimica:quimica-dados; do
+              baixado=".${p%%:*}/origem.json"
+              if [ -f "$baixado" ] && ! curl -fsS --retry 3 "$SITE/${p#*:}/origem.json" | cmp -s - "$baixado"; then
+                publicar=true
+              fi
+            done
           fi
           echo "publicar=$publicar" | tee -a "$GITHUB_OUTPUT"
 
@@ -73,6 +101,7 @@ jobs:
           git archive HEAD | tar -x -C _site
           rm -rf _site/.github
           if [ -f .previsao/rodada.json ]; then cp -r .previsao _site/previsao-dados; fi
+          if [ -f .quimica/rodada.json ]; then cp -r .quimica _site/quimica-dados; fi
 
       - uses: actions/configure-pages@v6
         if: steps.decide.outputs.publicar == 'true'

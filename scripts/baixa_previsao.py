@@ -1,15 +1,22 @@
-"""Baixa do FTP do laboratório o pacote com os mapas da última previsão do WRF.
+"""Baixa do FTP do laboratório o pacote com os mapas da última previsão de um modelo.
 
 Usado por .github/workflows/site.yml. Lê o acesso das variáveis de ambiente FTP_SERVIDOR,
 FTP_USUARIO e FTP_SENHA (segredos do repositório). A conexão é criptografada (FTPS) e só
 segue se o certificado do servidor for o esperado, para a senha nunca ir a outro lugar.
 
-Uso: python3 scripts/baixa_previsao.py <pasta>
+Uso: python3 scripts/baixa_previsao.py <pasta> [previsao|quimica]
+  previsao (padrão)  WRF, previsão do tempo: site/rodada.json + site/previsao.tar
+  quimica            WRF-Chem, qualidade do ar: site/quimica.json + site/quimica.tar
 """
 import ftplib, hashlib, json, os, re, shutil, sys, tarfile, time
 from pathlib import Path
 
 CERTIFICADO = os.environ.get('FTP_CERTIFICADO') or '1c5ae591fad4fbce30e51f3c1d77d231ad7567954642695d80e6d2ba7a31e614'
+PACOTES = {'previsao': ('site/rodada.json', 'site/previsao.tar'), 'quimica': ('site/quimica.json', 'site/quimica.tar')}
+PACOTE = sys.argv[2] if len(sys.argv) > 2 else 'previsao'
+if PACOTE not in PACOTES:
+    raise SystemExit(f'pacote desconhecido: {PACOTE} (use {" ou ".join(PACOTES)})')
+RESUMO, TAR = PACOTES[PACOTE]
 NOME = re.compile(r'd0\d/[a-z0-9_]+/\d{3}\.webp|rodada\.json')
 LIMITE = 600 * 1024 * 1024
 
@@ -29,7 +36,7 @@ def conecta():
 
 def le_resumo():
     ftp, partes = conecta(), []
-    ftp.retrbinary('RETR site/rodada.json', partes.append)
+    ftp.retrbinary(f'RETR {RESUMO}', partes.append)
     ftp.close()
     return json.loads(b''.join(partes))
 
@@ -44,7 +51,7 @@ def baixa(resumo, arquivo):
         try:
             ftp = conecta()
             with open(arquivo, 'ab') as f:
-                ftp.retrbinary('RETR site/previsao.tar', f.write, blocksize=1 << 18, rest=feito or None)
+                ftp.retrbinary(f'RETR {TAR}', f.write, blocksize=1 << 18, rest=feito or None)
             ftp.close()
         except ftplib.error_perm:
             raise
@@ -64,7 +71,7 @@ def main():
         atual = None
     resumo = le_resumo()
     if resumo['sha256'] == atual:
-        print(f'a rodada {resumo["rodada"]} já está no site')
+        print(f'{PACOTE}: a rodada {resumo["rodada"]} já está no site')
         return False
     if not 0 < resumo['bytes'] < LIMITE:
         raise RuntimeError(f'tamanho inesperado: {resumo["bytes"]} bytes')
@@ -81,7 +88,7 @@ def main():
     tar_local.unlink()
     shutil.rmtree(pasta, ignore_errors=True)
     nova.rename(pasta)
-    print(f'rodada {resumo["rodada"]}: {resumo["arquivos"]} mapas, {resumo["bytes"] / 1e6:.0f} MB')
+    print(f'{PACOTE}: rodada {resumo["rodada"]}: {resumo["arquivos"]} mapas, {resumo["bytes"] / 1e6:.0f} MB')
     return True
 
 

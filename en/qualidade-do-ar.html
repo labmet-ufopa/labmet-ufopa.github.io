@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air quality | LabMet UFOPA</title>
+  <meta name="description" content="Hourly WRF-Chem aerosol forecast maps for the eastern Amazon: PM2.5, PM10, optical depth, black carbon, organic carbon and SO₂ for two days.">
+  <meta property="og:title" content="Air quality | LabMet UFOPA">
+  <meta property="og:description" content="Hourly WRF-Chem aerosol forecast maps for the eastern Amazon: PM2.5, PM10, optical depth, black carbon, organic carbon and SO₂ for two days.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://labmet-ufopa.github.io/en/qualidade-do-ar.html">
+  <meta property="og:image" content="https://labmet-ufopa.github.io/assets/img/compartilhar.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LabMet Ufopa logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="en_GB">
+  <link rel="alternate" hreflang="pt-BR" href="https://labmet-ufopa.github.io/qualidade-do-ar.html">
+  <link rel="alternate" hreflang="en" href="https://labmet-ufopa.github.io/en/qualidade-do-ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://labmet-ufopa.github.io/qualidade-do-ar.html">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261223a">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+
+  <div class="barra-ufopa">
+    <div class="container">
+      <a class="ufopa-marca" href="https://www.ufopa.edu.br/"><img src="../assets/img/ufopa-brasao.png" alt="Ufopa coat of arms" width="30" height="30"><span>Federal University of Western Pará</span></a>
+      <div class="barra-direita">
+        <a class="ufopa-instituto" href="https://ieg.ufopa.edu.br/">Institute of Engineering and Geosciences</a>
+        <nav class="idiomas" aria-label="Language">
+          <a href="../qualidade-do-ar.html" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)"><img src="../assets/img/bandeira-br.svg" alt="" width="24" height="16"><span>PT</span></a>
+          <a href="qualidade-do-ar.html" hreflang="en" lang="en" aria-current="true" title="English"><img src="../assets/img/bandeira-uk.svg" alt="" width="24" height="16"><span>EN</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <header class="cabecalho">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <img class="marca-logo" src="../assets/img/logo-cabecalho.webp" alt="LabMet" width="262" height="160">
+        <span class="marca-desc">Meteorological Instrumentation · Ufopa</span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" hidden><span class="menu-icone" aria-hidden="true"></span>Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="carbonara.html">CarbonARA</a></li>
+          <li><a href="radiossondas.html">Radiosondes</a></li>
+          <li><a href="previsao.html" aria-current="page">Forecast</a></li>
+          <li><a href="produtos.html">Products</a></li>
+          <li><a href="publicacoes.html">Publications</a></li>
+          <li><a href="equipe.html">Team</a></li>
+          <li><a href="contato.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero hero-interno hero-ferramenta">
+      <div class="container">
+        <p class="migalha"><a href="index.html">Home</a> / <a href="previsao.html">Forecast</a> / Air quality</p>
+        <h1>Air quality forecast for the eastern Amazon</h1>
+        <p class="hero-texto">Hourly maps from the WRF-Chem model, with particles and gases computed by the laboratory for two days ahead.</p>
+        <p><a class="botao botao-vazado" href="previsao.html">Weather</a> <a class="botao" href="qualidade-do-ar.html" aria-current="page">Air quality</a></p>
+        <p class="prev-rodada" id="prev-rodada"></p>
+      </div>
+    </section>
+
+    <section class="secao secao-previsao">
+      <div class="container previsao sem-dados" id="previsao" data-base="../quimica-dados/" data-area="d01" data-variavel="pm25">
+        <div>
+          <p class="prev-antiga" role="status" hidden></p>
+          <div class="prev-cabeca">
+            <h2 class="prev-nome">Air quality maps</h2>
+            <p><span class="prev-quando"></span> <span class="prev-utc"></span></p>
+          </div>
+          <div class="prev-mapa carregando">
+            <img alt="" width="1000" height="1160" hidden>
+            <p class="prev-aviso" role="alert" hidden></p>
+            <noscript><p class="prev-aviso">Enable JavaScript to see the maps.</p></noscript>
+          </div>
+          <div class="prev-tempo">
+            <button class="prev-tocar" type="button"><i aria-hidden="true"></i><span>Play</span></button>
+            <button class="prev-passo prev-antes" type="button" aria-label="Previous time"></button>
+            <input type="range" id="prev-hora" min="0" max="48" value="0" aria-label="Forecast time">
+            <button class="prev-passo prev-depois" type="button" aria-label="Next time"></button>
+          </div>
+          <div class="prev-baixo">
+            <div class="prev-dias" role="group" aria-label="Day"></div>
+            <a class="prev-original" href="#previsao" target="_blank" rel="noopener">Open larger map</a>
+          </div>
+          <p class="prev-nota" data-nota="pm25" hidden>Particles up to 2.5 micrometres, at the lowest model level, in micrograms per cubic metre. These reach deepest into the lungs.</p>
+          <p class="prev-nota" data-nota="pm10" hidden>Particles up to 10 micrometres. In this region it is almost the same as PM2.5, because dust and sea salt, which make up the larger particles, are scarce.</p>
+          <p class="prev-nota" data-nota="aod" hidden>How much the particles in the whole air column dim sunlight (550 nm). It is the same quantity measured by satellites and sun photometers, with no unit.</p>
+          <p class="prev-nota" data-nota="bc" hidden>Soot from burning fuels, at the lowest model level, in micrograms per kilogram of air.</p>
+          <p class="prev-nota" data-nota="oc" hidden>Organic matter in the particles, at the lowest model level, in micrograms per kilogram of air.</p>
+          <p class="prev-nota" data-nota="so2" hidden>A gas emitted mostly by burning fuels, at the lowest model level, in parts per billion.</p>
+        </div>
+        <div class="prev-escolhas">
+          <fieldset>
+            <legend>Area</legend>
+            <label><input type="radio" name="area" value="d01" data-nome="Eastern Amazon">Eastern Amazon<small>12 km</small></label>
+          </fieldset>
+          <fieldset>
+            <legend>Particles</legend>
+            <label><input type="radio" name="variavel" value="pm25" data-nome="PM2.5 (fine particles)">PM2.5 (fine particles)</label>
+            <label><input type="radio" name="variavel" value="pm10" data-nome="PM10">PM10</label>
+            <label><input type="radio" name="variavel" value="aod" data-nome="Aerosol optical depth (AOD)">Aerosol optical depth (AOD)</label>
+          </fieldset>
+          <fieldset>
+            <legend>Composition</legend>
+            <label><input type="radio" name="variavel" value="bc" data-nome="Black carbon">Black carbon</label>
+            <label><input type="radio" name="variavel" value="oc" data-nome="Organic carbon">Organic carbon</label>
+            <label><input type="radio" name="variavel" value="so2" data-nome="Sulphur dioxide (SO₂)">Sulphur dioxide (SO₂)</label>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao-suave">
+      <div class="container texto-previsao">
+        <h2>How it is made</h2>
+        <div class="rolagem" tabindex="0" role="region" aria-label="Forecast area">
+          <table class="tabela-curta">
+            <thead><tr><th scope="col">Area</th><th scope="col">Grid</th><th scope="col">Range</th></tr></thead>
+            <tbody>
+              <tr><td>Eastern Amazon</td><td>12 km</td><td>48 hours</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="texto">
+          <p>WRF-Chem computes the weather and, at the same time, how particles and gases are carried and transformed, with the GOCART aerosol scheme. It starts from the NOAA global GFS forecast and from the city, industry and transport emissions of the CAMS inventory, from the European Copernicus service. Dust and sea salt are computed by the model itself.</p>
+          <p>The daily run is the 00 UTC one (21:00 of the previous evening in Santarém). It starts right after the <a href="previsao.html">weather forecast</a>, and the maps reach this page at about 05:00. The colour scale of each map follows the values of the run, so it changes from one day to the next.</p>
+          <p>This is a research product under test. The run does not yet include smoke from fires and starts each day with no particles in the air, so concentrations are lower than the real ones, especially in the fire season. Use the maps to see where particles go and how they change during the day, not as a measure of air quality. The maps are not reviewed by a specialist, and the text inside them is in Portuguese.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <div class="marca-rodape"><img src="../assets/img/logo-labmet.webp" alt="LabMet" width="879" height="600" loading="lazy"></div>
+        <p>Multidisciplinary Meteorological Instrumentation Laboratory</p>
+        <p>Institute of Engineering and Geosciences, Ufopa</p>
+      </div>
+      <div>
+        <p><strong>Address</strong></p>
+        <p>Technology Laboratories Centre (NTL), room 205</p>
+        <p>Tapajós Campus, Santarém, Pará</p>
+      </div>
+      <div>
+        <p><strong>Links</strong></p>
+        <p><a href="https://github.com/labmet-ufopa">Lab GitHub</a></p>
+        <p><a href="https://ieg.ufopa.edu.br/ieg/graduacao/bacharelado-em-ciencias-atmosfericas/">Bachelor's programme in Atmospheric Sciences</a></p>
+        <p><a href="https://climate.esa.int/en/supporting-the-paris-agreement/CarbonARA/">CarbonARA at ESA</a></p>
+      </div>
+    </div>
+    <div class="rodape-fim">
+      <div class="container"><img src="../assets/img/ufopa-brasao.png" alt="" width="32" height="32"><span>Federal University of Western Pará. Photo credits are shown on each page.</span></div>
+    </div>
+  </footer>
+  <script src="../assets/js/previsao.js?v=20261229a" defer></script>
+  <script src="../assets/js/menu.js?v=20260929c"></script>
+</body>
+</html>

@@ -11,7 +11,8 @@ Publicado em <https://labmet-ufopa.github.io/> pelo GitHub Pages. A cada altera�
 | `index.html` | Apresentação, projetos em andamento e notícias |
 | `carbonara.html` | Projeto CarbonARA-Brazil |
 | `radiossondas.html` | Projeto de rastreamento de radiossondas |
-| `previsao.html` | Mapas da previsão do WRF, atualizados todo dia |
+| `previsao.html` | Mapas da previsão do tempo (WRF), atualizados todo dia |
+| `qualidade-do-ar.html` | Mapas da previsão de aerossóis e gases (WRF-Chem), atualizados todo dia |
 | `produtos.html` | Ferramentas desenvolvidas no laboratório |
 | `publicacoes.html` | Artigos dos professores, lidos de `data/publicacoes.json` |
 | `equipe.html` | Professores do laboratório, colaboradores e estudantes |
@@ -41,9 +42,18 @@ Depois abra <http://localhost:8000>.
 
 Para incluir uma notícia, copie um item `<li>` da lista `noticias` em `index.html` e troque a data, o link e o título.
 
-## Previsão do WRF
+## Previsão do WRF e do WRF-Chem
 
-Os mapas não ficam no repositório. Quando chega rodada nova, o servidor do laboratório dispara o workflow `.github/workflows/site.yml` (script `publica_site.py`, com uma chave do GitHub que vence em 25/12/2027). O agendamento do próprio workflow, a cada 15 minutos, é só reserva. O workflow consulta o FTP do laboratório e, se houver rodada nova, baixa o pacote com `scripts/baixa_previsao.py` e publica o site com ele em `previsao-dados/`. Se o FTP estiver fora do ar, continua no site a previsão anterior.
+Os mapas não ficam no repositório. São dois pacotes no FTP do laboratório:
+
+| Pacote no FTP | Modelo | Pasta no site | Página |
+| --- | --- | --- | --- |
+| `site/rodada.json` + `site/previsao.tar` | WRF CarbonARA (tempo) | `previsao-dados/` | `previsao.html` |
+| `site/quimica.json` + `site/quimica.tar` | WRF-Chem GOCART (qualidade do ar) | `quimica-dados/` | `qualidade-do-ar.html` |
+
+Quando um pacote fica pronto, o servidor do laboratório dispara o workflow `.github/workflows/site.yml` (script `publica_site.py`, com uma chave do GitHub que vence em 25/12/2027). O agendamento do próprio workflow é só reserva: o GitHub costuma rodá-lo de poucas em poucas horas, não a cada 15 minutos. O workflow baixa os pacotes novos com `scripts/baixa_previsao.py <pasta> previsao|quimica` e publica o site com eles. Se o FTP estiver fora do ar, continua no site a previsão anterior.
+
+As duas páginas usam o mesmo `assets/js/previsao.js`. Os atributos do elemento `#previsao` dizem de onde vêm os mapas (`data-base`) e o que aparece primeiro (`data-area`, `data-variavel`). A data da rodada aparece em UTC, como no nome da pasta do FTP: a rodada `2026122900` começa às 21h do dia 28 em Santarém.
 
 O acesso ao FTP fica nos segredos do repositório (Settings > Secrets and variables > Actions), nunca nos arquivos:
 
@@ -57,7 +67,7 @@ Em Settings > Pages, a opção Source precisa estar em "GitHub Actions". O scrip
 
 O GitHub desativa workflows agendados após 60 dias sem alterações no repositório. Se a previsão parar de atualizar, reative em Actions > Site e previsão > Enable workflow.
 
-Para ver a página localmente com mapas, extraia um pacote `previsao.tar` em `previsao-dados/`.
+Para ver as páginas localmente com mapas, extraia `previsao.tar` em `previsao-dados/` e `quimica.tar` em `quimica-dados/`.
 
 ## Publicações
 

@@ -69,12 +69,13 @@
         <p class="migalha"><a href="index.html">Home</a> / Forecast</p>
         <h1>Weather forecast for western Pará</h1>
         <p class="hero-texto">Hourly maps from the WRF model, computed by the laboratory for up to three days ahead.</p>
+        <p><a class="botao" href="previsao.html" aria-current="page">Weather</a> <a class="botao botao-vazado" href="qualidade-do-ar.html">Air quality</a></p>
         <p class="prev-rodada" id="prev-rodada"></p>
       </div>
     </section>
 
     <section class="secao secao-previsao">
-      <div class="container previsao sem-dados" id="previsao" data-base="../previsao-dados/">
+      <div class="container previsao sem-dados" id="previsao" data-base="../previsao-dados/" data-area="d02" data-variavel="chuva_acum">
         <div>
           <p class="prev-antiga" role="status" hidden></p>
           <div class="prev-cabeca">
@@ -146,7 +147,7 @@
           </table>
         </div>
         <div class="texto">
-          <p>The model starts from the NOAA global GFS forecast and adds detail over the region. The daily run starts at 21:00 in Santarém (00 UTC) and the maps reach this page the following morning.</p>
+          <p>The model starts from the NOAA global GFS forecast and adds detail over the region. The daily run is the 00 UTC one, which is 21:00 of the previous evening in Santarém; the maps reach this page at about 04:30. That is why a day's run shows the local time of the night before.</p>
           <p>This is a research product and is not reviewed by a forecaster. The model can misplace a shower or get its timing wrong. For severe weather warnings, see <a href="https://avisos.inmet.gov.br/">Inmet</a>. The text inside the maps is in Portuguese.</p>
         </div>
       </div>
@@ -176,7 +177,7 @@
       <div class="container"><img src="../assets/img/ufopa-brasao.png" alt="" width="32" height="32"><span>Federal University of Western Pará. Photo credits are shown on each page.</span></div>
     </div>
   </footer>
-  <script src="../assets/js/previsao.js?v=20261223b" defer></script>
+  <script src="../assets/js/previsao.js?v=20261229a" defer></script>
   <script src="../assets/js/menu.js?v=20260929c"></script>
 </body>
 </html>

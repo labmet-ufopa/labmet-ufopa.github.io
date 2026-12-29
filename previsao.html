@@ -69,12 +69,13 @@
         <p class="migalha"><a href="index.html">Início</a> / Previsão</p>
         <h1>Previsão do tempo para o oeste do Pará</h1>
         <p class="hero-texto">Mapas de hora em hora do modelo WRF, calculados pelo laboratório para até três dias.</p>
+        <p><a class="botao" href="previsao.html" aria-current="page">Tempo</a> <a class="botao botao-vazado" href="qualidade-do-ar.html">Qualidade do ar</a></p>
         <p class="prev-rodada" id="prev-rodada"></p>
       </div>
     </section>
 
     <section class="secao secao-previsao">
-      <div class="container previsao sem-dados" id="previsao" data-base="previsao-dados/">
+      <div class="container previsao sem-dados" id="previsao" data-base="previsao-dados/" data-area="d02" data-variavel="chuva_acum">
         <div>
           <p class="prev-antiga" role="status" hidden></p>
           <div class="prev-cabeca">
@@ -146,7 +147,7 @@
           </table>
         </div>
         <div class="texto">
-          <p>O modelo parte da previsão global GFS, da NOAA, e a detalha sobre a região. A rodada diária começa às 21h de Santarém (00 UTC) e os mapas chegam a esta página na manhã seguinte.</p>
+          <p>O modelo parte da previsão global GFS, da NOAA, e a detalha sobre a região. A rodada diária é a das 00 UTC, que corresponde às 21h da véspera em Santarém; os mapas chegam a esta página por volta das 4h30. Por isso a rodada de um dia aparece com o horário local da noite anterior.</p>
           <p>É um produto de pesquisa, sem revisão de um meteorologista. O modelo pode errar o lugar e a hora de uma pancada de chuva. Para avisos de tempo severo, consulte o <a href="https://avisos.inmet.gov.br/">Inmet</a>.</p>
         </div>
       </div>
@@ -176,7 +177,7 @@
       <div class="container"><img src="assets/img/ufopa-brasao.png" alt="" width="32" height="32"><span>Universidade Federal do Oeste do Pará. As fotos têm o crédito indicado em cada página.</span></div>
     </div>
   </footer>
-  <script src="assets/js/previsao.js?v=20261223b" defer></script>
+  <script src="assets/js/previsao.js?v=20261229a" defer></script>
   <script src="assets/js/menu.js?v=20260929c"></script>
 </body>
 </html>

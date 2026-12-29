@@ -1,4 +1,6 @@
 .DS_Store
-# mapas da previsão: baixados do FTP na publicação (.github/workflows/site.yml)
+# mapas da previsão do tempo e da qualidade do ar: baixados do FTP na publicação (.github/workflows/site.yml)
 /previsao-dados/
 /.previsao*
+/quimica-dados/
+/.quimica*

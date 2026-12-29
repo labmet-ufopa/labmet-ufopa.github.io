@@ -1,4 +1,6 @@
-// Visualizador da previsão do WRF: lê previsao-dados/rodada.json e mostra as figuras de hora em hora
+// Visualizador da previsão do WRF: lê <data-base>rodada.json e mostra as figuras de hora em hora.
+// Serve às páginas previsao.html (previsao-dados/) e qualidade-do-ar.html (quimica-dados/); data-area e
+// data-variavel no elemento #previsao escolhem o que aparece primeiro.
 (function () {
   const raiz = document.getElementById('previsao');
   if (!raiz) return;
@@ -10,12 +12,14 @@
     tocar: 'Play', pausar: 'Pause', erro: 'This map could not be loaded. Check your connection and try another time.',
     vazio: 'The forecast is not available right now. Please try again later.',
     antiga: 'This is the latest run available. The newest one has not arrived yet.',
-    rodada: (d) => `Run started ${d}`, mapa: (v, a, t) => `Forecast map: ${v}, ${a}, valid ${t}, Santarém time`
+    rodada: (dia, hh, loc) => `Run of ${dia}, ${hh} UTC (${loc} in Santarém).`,
+    publicada: (q) => ` Maps ready ${q}.`, mapa: (v, a, t) => `Forecast map: ${v}, ${a}, valid ${t}, Santarém time`
   } : {
     tocar: 'Animar', pausar: 'Pausar', erro: 'Não foi possível carregar este mapa. Verifique a conexão e tente outro horário.',
     vazio: 'A previsão não está disponível no momento. Tente novamente mais tarde.',
     antiga: 'Esta é a rodada mais recente disponível. A de hoje ainda não chegou.',
-    rodada: (d) => `Rodada iniciada em ${d}`, mapa: (v, a, t) => `Mapa da previsão: ${v}, ${a}, válido para ${t}, horário de Santarém`
+    rodada: (dia, hh, loc) => `Rodada de ${dia}, ${hh} UTC (${loc} em Santarém).`,
+    publicada: (q) => ` Mapas prontos em ${q}.`, mapa: (v, a, t) => `Mapa da previsão: ${v}, ${a}, válido para ${t}, horário de Santarém`
   };
   const $ = (s) => raiz.querySelector(s);
   const img = $('.prev-mapa img'), quadro = $('.prev-mapa'), aviso = $('.prev-aviso'), barra = $('#prev-hora');
@@ -120,15 +124,21 @@
 
   function comeca() {
     const p = new URLSearchParams(location.hash.slice(1));
-    area = dados.dominios.some((d) => d.id === p.get('area')) ? p.get('area') : 'd02';
-    variavel = dados.variaveis.includes(p.get('mapa')) ? p.get('mapa') : 'chuva_acum';
+    const temArea = (a) => dados.dominios.some((d) => d.id === a);
+    area = [p.get('area'), raiz.dataset.area].find(temArea) || dados.dominios[0].id;
+    variavel = [p.get('mapa'), raiz.dataset.variavel].find((v) => dados.variaveis.includes(v)) || dados.variaveis[0];
     const agora = (Date.now() - Date.parse(dados.inicio)) / 3600e3;
     hora = maisPerto(/^\d+$/.test(p.get('h') || '') ? Number(p.get('h')) : agora);
     raiz.querySelectorAll('input[name="variavel"]').forEach((r) => { r.closest('label').hidden = !dados.variaveis.includes(r.value); });
     raiz.querySelector(`input[name="area"][value="${area}"]`).checked = true;
     raiz.querySelector(`input[name="variavel"][value="${variavel}"]`).checked = true;
     const info = document.getElementById('prev-rodada');
-    info.textContent = T.rodada(formata(new Date(dados.inicio), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
+    // a data da rodada em UTC, como no FTP (a de 00 UTC começa às 21h da véspera em Santarém)
+    const inicio = new Date(dados.inicio), curto = { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
+    const dia = new Intl.DateTimeFormat(local, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(inicio);
+    const pronto = new Date(dados.pronto);  // hora em que o pacote ficou pronto no laboratório (rodadas novas)
+    info.textContent = T.rodada(dia, dados.inicio.slice(11, 13), formata(inicio, curto)) +
+      (dados.pronto && !isNaN(pronto) ? T.publicada(formata(pronto, curto)) : '');
     if (agora > 36) { const a = $('.prev-antiga'); a.textContent = T.antiga; a.hidden = false; }
     montaDias();
     raiz.querySelectorAll('input[name="area"]').forEach((r) => r.addEventListener('change', () => {
