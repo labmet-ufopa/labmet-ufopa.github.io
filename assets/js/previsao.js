@@ -1,11 +1,12 @@
-// Visualizador da previsão do WRF: lê <data-base>rodada.json e mostra as figuras de hora em hora.
-// Serve às páginas previsao.html (previsao-dados/) e qualidade-do-ar.html (quimica-dados/); data-area e
-// data-variavel no elemento #previsao escolhem o que aparece primeiro.
+// Visualizador da previsão: lê o rodada.json de cada fonte de mapas e mostra as figuras de hora em hora.
+// A fonte principal é o data-base do elemento #previsao (WRF, tempo). Um fieldset com data-fonte traz
+// variáveis de outra fonte (quimica-dados/, WRF-Chem); as áreas cujo label tem data-fonte valem só para
+// ela. Ao trocar de fonte, o mapa mantém o horário. data-area e data-variavel escolhem o mapa inicial.
 (function () {
   const raiz = document.getElementById('previsao');
   if (!raiz) return;
   const en = document.documentElement.lang === 'en';
-  const base = raiz.dataset.base;
+  const principal = raiz.dataset.base;
   const fuso = 'America/Santarem';
   const local = en ? 'en-GB' : 'pt-BR';
   const T = en ? {
@@ -24,13 +25,21 @@
   const $ = (s) => raiz.querySelector(s);
   const img = $('.prev-mapa img'), quadro = $('.prev-mapa'), aviso = $('.prev-aviso'), barra = $('#prev-hora');
   const botao = $('.prev-tocar'), dias = $('.prev-dias');
-  let dados, area, variavel, hora, pedido = 0, tocando = false, relogio;
+  const fontes = {}, ultimaArea = {};
+  let fonte, dados, area, variavel, hora, pedido = 0, tocando = false, relogio;
 
   const formata = (d, o) => new Intl.DateTimeFormat(local, { timeZone: fuso, ...o }).format(d);
   const instante = (h) => new Date(Date.parse(dados.inicio) + h * 3600e3);
   const dominio = () => dados.dominios.find((d) => d.id === area);
-  const url = (h) => `${base}${area}/${variavel}/${String(h).padStart(3, '0')}.webp?v=${dados.versao || dados.rodada}`;
-  const rotulo = (nome, valor) => raiz.querySelector(`input[name="${nome}"][value="${valor}"]`).dataset.nome;
+  const url = (h) => `${fonte}${area}/${variavel}/${String(h).padStart(3, '0')}.webp?v=${dados.versao || dados.rodada}`;
+  const fonteDe = (el) => el.closest('[data-fonte]')?.dataset.fonte || principal;
+  const entrada = (nome, valor, f = fonte) =>
+    [...raiz.querySelectorAll(`input[name="${nome}"]`)].find((r) => r.value === valor && fonteDe(r) === f);
+  const fonteDaVariavel = (v) => {
+    const r = [...raiz.querySelectorAll('input[name="variavel"]')].find((x) => x.value === v);
+    return r && fonteDe(r);
+  };
+  const rotulo = (nome, valor) => entrada(nome, valor)?.dataset.nome || valor;
   const quando = (h) => formata(instante(h), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
   function carrega(h) {
@@ -122,29 +131,77 @@
     return dominio().horas.reduce((a, b) => (Math.abs(b - h) < Math.abs(a - h) ? b : a));
   }
 
-  function comeca() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    const temArea = (a) => dados.dominios.some((d) => d.id === a);
-    area = [p.get('area'), raiz.dataset.area].find(temArea) || dados.dominios[0].id;
-    variavel = [p.get('mapa'), raiz.dataset.variavel].find((v) => dados.variaveis.includes(v)) || dados.variaveis[0];
-    const agora = (Date.now() - Date.parse(dados.inicio)) / 3600e3;
-    hora = maisPerto(/^\d+$/.test(p.get('h') || '') ? Number(p.get('h')) : agora);
-    raiz.querySelectorAll('input[name="variavel"]').forEach((r) => { r.closest('label').hidden = !dados.variaveis.includes(r.value); });
-    raiz.querySelector(`input[name="area"][value="${area}"]`).checked = true;
-    raiz.querySelector(`input[name="variavel"][value="${variavel}"]`).checked = true;
-    const info = document.getElementById('prev-rodada');
+  function escolheArea(preferida) {
+    const tem = (a) => a && dados.dominios.some((d) => d.id === a) && entrada('area', a);
+    return [preferida, ultimaArea[fonte], fonte === principal && raiz.dataset.area].find(tem) || dados.dominios[0].id;
+  }
+
+  // mostra só as áreas da fonte atual
+  function mostraAreas() {
+    raiz.querySelectorAll('input[name="area"]').forEach((r) => {
+      const l = r.closest('label');
+      l.hidden = fonteDe(r) !== fonte || !dados.dominios.some((d) => d.id === r.value);
+      r.checked = !l.hidden && r.value === area;
+    });
+  }
+
+  function mostraRodada() {
     // a data da rodada em UTC, como no FTP (a de 00 UTC começa às 21h da véspera em Santarém)
     const inicio = new Date(dados.inicio), curto = { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
     const dia = new Intl.DateTimeFormat(local, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(inicio);
-    const pronto = new Date(dados.pronto);  // hora em que o pacote ficou pronto no laboratório (rodadas novas)
-    info.textContent = T.rodada(dia, dados.inicio.slice(11, 13), formata(inicio, curto)) +
+    const pronto = new Date(dados.pronto);  // hora em que o pacote ficou pronto no laboratório
+    const nome = [...raiz.querySelectorAll('fieldset[data-rotulo]')].find((f) => f.dataset.fonte === fonte)?.dataset.rotulo;
+    document.getElementById('prev-rodada').textContent = (nome ? `${nome} · ` : '') +
+      T.rodada(dia, dados.inicio.slice(11, 13), formata(inicio, curto)) +
       (dados.pronto && !isNaN(pronto) ? T.publicada(formata(pronto, curto)) : '');
-    if (agora > 36) { const a = $('.prev-antiga'); a.textContent = T.antiga; a.hidden = false; }
+    const a = $('.prev-antiga');
+    a.textContent = T.antiga;
+    a.hidden = (Date.now() - Date.parse(dados.inicio)) / 3600e3 <= 36;
+  }
+
+  function usaFonte(f, preferida) {
+    if (fonte) ultimaArea[fonte] = area;
+    fonte = f;
+    dados = fontes[f];
+    area = escolheArea(preferida);
+    mostraAreas();
+    mostraRodada();
+  }
+
+  function trocaVariavel(v) {
+    const f = fonteDaVariavel(v);
+    if (!fontes[f]) return false;  // seção de uma fonte que não carregou (fica escondida)
+    if (f !== fonte) {
+      const t = instante(hora).getTime();  // mantém o horário do mapa ao trocar de modelo
+      usaFonte(f);
+      hora = maisPerto((t - Date.parse(dados.inicio)) / 3600e3);
+      montaDias();
+    }
+    variavel = v;
+    return mostra();
+  }
+
+  function comeca() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    // esconde as variáveis que a rodada não tem e as seções que ficaram vazias (fonte fora do ar)
+    raiz.querySelectorAll('input[name="variavel"]').forEach((r) => {
+      r.closest('label').hidden = !fontes[fonteDe(r)]?.variaveis.includes(r.value);
+    });
+    raiz.querySelectorAll('.prev-escolhas fieldset').forEach((f) => {
+      if (f.querySelector('input[name="variavel"]')) f.hidden = [...f.querySelectorAll('label')].every((l) => l.hidden);
+    });
+    const existe = (v) => v && fontes[fonteDaVariavel(v)]?.variaveis.includes(v);
+    variavel = [p.get('mapa'), raiz.dataset.variavel].find(existe) ||
+      [...raiz.querySelectorAll('input[name="variavel"]')].map((r) => r.value).find(existe);
+    usaFonte(fonteDaVariavel(variavel), p.get('area'));
+    const agora = (Date.now() - Date.parse(dados.inicio)) / 3600e3;
+    hora = maisPerto(/^\d+$/.test(p.get('h') || '') ? Number(p.get('h')) : agora);
+    entrada('variavel', variavel).checked = true;
     montaDias();
     raiz.querySelectorAll('input[name="area"]').forEach((r) => r.addEventListener('change', () => {
       area = r.value; hora = maisPerto(hora); montaDias(); mostra();
     }));
-    raiz.querySelectorAll('input[name="variavel"]').forEach((r) => r.addEventListener('change', () => { variavel = r.value; mostra(); }));
+    raiz.querySelectorAll('input[name="variavel"]').forEach((r) => r.addEventListener('change', () => trocaVariavel(r.value)));
     barra.addEventListener('input', () => { para(); hora = dominio().horas[barra.value]; mostra(); });
     $('.prev-antes').addEventListener('click', () => { para(); vai(-1); });
     $('.prev-depois').addEventListener('click', () => { para(); vai(1); });
@@ -160,8 +217,10 @@
     mostra();
   }
 
-  fetch(`${base}rodada.json`, { cache: 'no-cache' })
+  const lista = [principal, ...[...raiz.querySelectorAll('fieldset[data-fonte]')].map((f) => f.dataset.fonte)];
+  Promise.all(lista.map((f) => fetch(`${f}rodada.json`, { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { dados = d; comeca(); })
+    .then((d) => { fontes[f] = d; }, () => {})))  // uma fonte fora do ar só esconde as suas variáveis
+    .then(() => { if (!Object.keys(fontes).length) throw new Error('sem dados'); comeca(); })
     .catch(() => { aviso.textContent = T.vazio; aviso.hidden = false; quadro.classList.remove('carregando'); });
 })();

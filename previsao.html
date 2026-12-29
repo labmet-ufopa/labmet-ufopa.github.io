@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Previsão | LabMet UFOPA</title>
-  <meta name="description" content="Mapas de hora em hora da previsão do WRF para o oeste do Pará: chuva, nuvens, temperatura, vento e pressão para até três dias.">
+  <meta name="description" content="Mapas de hora em hora da previsão do WRF para o oeste do Pará: chuva, nuvens, temperatura, vento, pressão e, com o WRF-Chem, partículas e gases no ar, para até três dias.">
   <meta property="og:title" content="Previsão | LabMet UFOPA">
-  <meta property="og:description" content="Mapas de hora em hora da previsão do WRF para o oeste do Pará: chuva, nuvens, temperatura, vento e pressão para até três dias.">
+  <meta property="og:description" content="Mapas de hora em hora da previsão do WRF para o oeste do Pará: chuva, nuvens, temperatura, vento, pressão e, com o WRF-Chem, partículas e gases no ar, para até três dias.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://labmet-ufopa.github.io/previsao.html">
   <meta property="og:image" content="https://labmet-ufopa.github.io/assets/img/compartilhar.jpg">
@@ -68,8 +68,7 @@
       <div class="container">
         <p class="migalha"><a href="index.html">Início</a> / Previsão</p>
         <h1>Previsão do tempo para o oeste do Pará</h1>
-        <p class="hero-texto">Mapas de hora em hora do modelo WRF, calculados pelo laboratório para até três dias.</p>
-        <p><a class="botao" href="previsao.html" aria-current="page">Tempo</a> <a class="botao botao-vazado" href="qualidade-do-ar.html">Qualidade do ar</a></p>
+        <p class="hero-texto">Mapas de hora em hora do modelo WRF, calculados pelo laboratório para até três dias, e da química do ar, com o WRF-Chem, para dois dias.</p>
         <p class="prev-rodada" id="prev-rodada"></p>
       </div>
     </section>
@@ -99,6 +98,12 @@
           </div>
           <p class="prev-nota" data-nota="chuva_acum" hidden>Soma da chuva desde o início da rodada até o horário mostrado.</p>
           <p class="prev-nota" data-nota="chuva_int" hidden>Chuva desde a saída anterior do modelo: a última hora no Leste da Amazônia, os últimos 30 minutos no Oeste do Pará e os últimos 15 minutos em Santarém.</p>
+          <p class="prev-nota" data-nota="pm25" hidden>Partículas com até 2,5 micrômetros, no nível mais baixo do modelo, em microgramas por metro cúbico. São as que entram mais fundo nos pulmões. Valores abaixo dos reais: veja a nota sobre a química no fim da página.</p>
+          <p class="prev-nota" data-nota="pm10" hidden>Partículas com até 10 micrômetros. Nesta região fica quase igual ao PM2,5, porque a poeira e o sal marinho, que formam as partículas maiores, são poucos.</p>
+          <p class="prev-nota" data-nota="aod" hidden>Quanto as partículas de toda a coluna de ar atenuam a luz do Sol (550 nm). É a mesma grandeza medida por satélites e fotômetros, sem unidade.</p>
+          <p class="prev-nota" data-nota="bc" hidden>Fuligem, vinda da queima de combustíveis, no nível mais baixo do modelo, em microgramas por quilograma de ar.</p>
+          <p class="prev-nota" data-nota="oc" hidden>Matéria orgânica das partículas, no nível mais baixo do modelo, em microgramas por quilograma de ar.</p>
+          <p class="prev-nota" data-nota="so2" hidden>Gás emitido sobretudo pela queima de combustíveis, no nível mais baixo do modelo, em partes por bilhão.</p>
         </div>
         <div class="prev-escolhas">
           <fieldset>
@@ -106,6 +111,7 @@
             <label><input type="radio" name="area" value="d01" data-nome="Leste da Amazônia">Leste da Amazônia<small>9 km</small></label>
             <label><input type="radio" name="area" value="d02" data-nome="Oeste do Pará">Oeste do Pará<small>3 km</small></label>
             <label><input type="radio" name="area" value="d03" data-nome="Santarém">Santarém<small>1 km</small></label>
+            <label data-fonte="quimica-dados/" hidden><input type="radio" name="area" value="d01" data-nome="Leste da Amazônia">Leste da Amazônia<small>12 km</small></label>
           </fieldset>
           <fieldset>
             <legend>Chuva e nuvens</legend>
@@ -129,6 +135,15 @@
             <label><input type="radio" name="variavel" value="vento_p_250" data-nome="Vento em 250 hPa">Vento em 250 hPa</label>
             <label><input type="radio" name="variavel" value="slp" data-nome="Pressão ao nível do mar">Pressão ao nível do mar</label>
           </fieldset>
+          <fieldset data-fonte="quimica-dados/" data-rotulo="Química (WRF-Chem)">
+            <legend>Química</legend>
+            <label><input type="radio" name="variavel" value="pm25" data-nome="PM2,5 (partículas finas)">PM2,5 (partículas finas)</label>
+            <label><input type="radio" name="variavel" value="pm10" data-nome="PM10">PM10</label>
+            <label><input type="radio" name="variavel" value="aod" data-nome="Profundidade óptica (AOD)">Profundidade óptica (AOD)</label>
+            <label><input type="radio" name="variavel" value="bc" data-nome="Carbono negro">Carbono negro</label>
+            <label><input type="radio" name="variavel" value="oc" data-nome="Carbono orgânico">Carbono orgânico</label>
+            <label><input type="radio" name="variavel" value="so2" data-nome="Dióxido de enxofre (SO₂)">Dióxido de enxofre (SO₂)</label>
+          </fieldset>
         </div>
       </div>
     </section>
@@ -143,12 +158,15 @@
               <tr><td>Leste da Amazônia</td><td>9 km</td><td>72 horas</td></tr>
               <tr><td>Oeste do Pará</td><td>3 km</td><td>72 horas</td></tr>
               <tr><td>Santarém</td><td>1 km</td><td>24 horas</td></tr>
+              <tr><td>Leste da Amazônia, química</td><td>12 km</td><td>48 horas</td></tr>
             </tbody>
           </table>
         </div>
         <div class="texto">
           <p>O modelo parte da previsão global GFS, da NOAA, e a detalha sobre a região. A rodada diária é a das 00 UTC, que corresponde às 21h da véspera em Santarém; os mapas chegam a esta página por volta das 4h30. Por isso a rodada de um dia aparece com o horário local da noite anterior.</p>
           <p>É um produto de pesquisa, sem revisão de um meteorologista. O modelo pode errar o lugar e a hora de uma pancada de chuva. Para avisos de tempo severo, consulte o <a href="https://avisos.inmet.gov.br/">Inmet</a>.</p>
+          <p>Os mapas da seção Química vêm do WRF-Chem, com o esquema de aerossóis GOCART. Ele calcula o tempo e, ao mesmo tempo, o transporte das partículas e gases, com as emissões de cidades, indústrias e transportes do inventário CAMS, do serviço europeu Copernicus. Roda logo depois da previsão do tempo e chega a esta página por volta das 5h. A escala de cores acompanha os valores de cada rodada.</p>
+          <p>A química ainda está em teste. A rodada não inclui a fumaça das queimadas e começa a cada dia sem partículas no ar, por isso as concentrações ficam abaixo das reais, sobretudo na época de queimadas. Use esses mapas para ver para onde as partículas vão, não como medida da qualidade do ar.</p>
         </div>
       </div>
     </section>
@@ -177,7 +195,7 @@
       <div class="container"><img src="assets/img/ufopa-brasao.png" alt="" width="32" height="32"><span>Universidade Federal do Oeste do Pará. As fotos têm o crédito indicado em cada página.</span></div>
     </div>
   </footer>
-  <script src="assets/js/previsao.js?v=20261229a" defer></script>
+  <script src="assets/js/previsao.js?v=20261229b" defer></script>
   <script src="assets/js/menu.js?v=20260929c"></script>
 </body>
 </html>

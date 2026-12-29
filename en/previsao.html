@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forecast | LabMet UFOPA</title>
-  <meta name="description" content="Hourly WRF forecast maps for western Pará: rain, clouds, temperature, wind and pressure for up to three days.">
+  <meta name="description" content="Hourly WRF forecast maps for western Pará: rain, clouds, temperature, wind, pressure and, from WRF-Chem, particles and gases in the air, for up to three days.">
   <meta property="og:title" content="Forecast | LabMet UFOPA">
-  <meta property="og:description" content="Hourly WRF forecast maps for western Pará: rain, clouds, temperature, wind and pressure for up to three days.">
+  <meta property="og:description" content="Hourly WRF forecast maps for western Pará: rain, clouds, temperature, wind, pressure and, from WRF-Chem, particles and gases in the air, for up to three days.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://labmet-ufopa.github.io/en/previsao.html">
   <meta property="og:image" content="https://labmet-ufopa.github.io/assets/img/compartilhar.jpg">
@@ -68,8 +68,7 @@
       <div class="container">
         <p class="migalha"><a href="index.html">Home</a> / Forecast</p>
         <h1>Weather forecast for western Pará</h1>
-        <p class="hero-texto">Hourly maps from the WRF model, computed by the laboratory for up to three days ahead.</p>
-        <p><a class="botao" href="previsao.html" aria-current="page">Weather</a> <a class="botao botao-vazado" href="qualidade-do-ar.html">Air quality</a></p>
+        <p class="hero-texto">Hourly maps from the WRF model, computed by the laboratory for up to three days ahead, and of air chemistry, from WRF-Chem, for two days.</p>
         <p class="prev-rodada" id="prev-rodada"></p>
       </div>
     </section>
@@ -99,6 +98,12 @@
           </div>
           <p class="prev-nota" data-nota="chuva_acum" hidden>Total rain from the start of the run to the time shown.</p>
           <p class="prev-nota" data-nota="chuva_int" hidden>Rain since the previous model output: the last hour for the Eastern Amazon, the last 30 minutes for Western Pará and the last 15 minutes for Santarém.</p>
+          <p class="prev-nota" data-nota="pm25" hidden>Particles up to 2.5 micrometres, at the lowest model level, in micrograms per cubic metre. These reach deepest into the lungs. Values are lower than the real ones: see the note on chemistry at the end of the page.</p>
+          <p class="prev-nota" data-nota="pm10" hidden>Particles up to 10 micrometres. In this region it is almost the same as PM2.5, because dust and sea salt, which make up the larger particles, are scarce.</p>
+          <p class="prev-nota" data-nota="aod" hidden>How much the particles in the whole air column dim sunlight (550 nm). It is the same quantity measured by satellites and sun photometers, with no unit.</p>
+          <p class="prev-nota" data-nota="bc" hidden>Soot from burning fuels, at the lowest model level, in micrograms per kilogram of air.</p>
+          <p class="prev-nota" data-nota="oc" hidden>Organic matter in the particles, at the lowest model level, in micrograms per kilogram of air.</p>
+          <p class="prev-nota" data-nota="so2" hidden>A gas emitted mostly by burning fuels, at the lowest model level, in parts per billion.</p>
         </div>
         <div class="prev-escolhas">
           <fieldset>
@@ -106,6 +111,7 @@
             <label><input type="radio" name="area" value="d01" data-nome="Eastern Amazon">Eastern Amazon<small>9 km</small></label>
             <label><input type="radio" name="area" value="d02" data-nome="Western Pará">Western Pará<small>3 km</small></label>
             <label><input type="radio" name="area" value="d03" data-nome="Santarém">Santarém<small>1 km</small></label>
+            <label data-fonte="../quimica-dados/" hidden><input type="radio" name="area" value="d01" data-nome="Eastern Amazon">Eastern Amazon<small>12 km</small></label>
           </fieldset>
           <fieldset>
             <legend>Rain and clouds</legend>
@@ -129,6 +135,15 @@
             <label><input type="radio" name="variavel" value="vento_p_250" data-nome="Wind at 250 hPa">Wind at 250 hPa</label>
             <label><input type="radio" name="variavel" value="slp" data-nome="Sea-level pressure">Sea-level pressure</label>
           </fieldset>
+          <fieldset data-fonte="../quimica-dados/" data-rotulo="Chemistry (WRF-Chem)">
+            <legend>Chemistry</legend>
+            <label><input type="radio" name="variavel" value="pm25" data-nome="PM2.5 (fine particles)">PM2.5 (fine particles)</label>
+            <label><input type="radio" name="variavel" value="pm10" data-nome="PM10">PM10</label>
+            <label><input type="radio" name="variavel" value="aod" data-nome="Aerosol optical depth (AOD)">Aerosol optical depth (AOD)</label>
+            <label><input type="radio" name="variavel" value="bc" data-nome="Black carbon">Black carbon</label>
+            <label><input type="radio" name="variavel" value="oc" data-nome="Organic carbon">Organic carbon</label>
+            <label><input type="radio" name="variavel" value="so2" data-nome="Sulphur dioxide (SO₂)">Sulphur dioxide (SO₂)</label>
+          </fieldset>
         </div>
       </div>
     </section>
@@ -143,12 +158,15 @@
               <tr><td>Eastern Amazon</td><td>9 km</td><td>72 hours</td></tr>
               <tr><td>Western Pará</td><td>3 km</td><td>72 hours</td></tr>
               <tr><td>Santarém</td><td>1 km</td><td>24 hours</td></tr>
+              <tr><td>Eastern Amazon, chemistry</td><td>12 km</td><td>48 hours</td></tr>
             </tbody>
           </table>
         </div>
         <div class="texto">
           <p>The model starts from the NOAA global GFS forecast and adds detail over the region. The daily run is the 00 UTC one, which is 21:00 of the previous evening in Santarém; the maps reach this page at about 04:30. That is why a day's run shows the local time of the night before.</p>
           <p>This is a research product and is not reviewed by a forecaster. The model can misplace a shower or get its timing wrong. For severe weather warnings, see <a href="https://avisos.inmet.gov.br/">Inmet</a>. The text inside the maps is in Portuguese.</p>
+          <p>The maps in the Chemistry section come from WRF-Chem, with the GOCART aerosol scheme. It computes the weather and, at the same time, how particles and gases are carried, using the city, industry and transport emissions of the CAMS inventory, from the European Copernicus service. It runs right after the weather forecast and reaches this page at about 05:00. The colour scale follows the values of each run.</p>
+          <p>Chemistry is still under test. The run does not yet include smoke from fires and starts each day with no particles in the air, so concentrations are lower than the real ones, especially in the fire season. Use these maps to see where particles go, not as a measure of air quality.</p>
         </div>
       </div>
     </section>
@@ -177,7 +195,7 @@
       <div class="container"><img src="../assets/img/ufopa-brasao.png" alt="" width="32" height="32"><span>Federal University of Western Pará. Photo credits are shown on each page.</span></div>
     </div>
   </footer>
-  <script src="../assets/js/previsao.js?v=20261229a" defer></script>
+  <script src="../assets/js/previsao.js?v=20261229b" defer></script>
   <script src="../assets/js/menu.js?v=20260929c"></script>
 </body>
 </html>
